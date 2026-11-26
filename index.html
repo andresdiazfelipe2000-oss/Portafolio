@@ -127,6 +127,26 @@ main,footer,nav{position:relative;z-index:1}
 .job li{margin:5px 0}
 .job li b{color:#fff}
 .job .links{margin-top:12px}
+/* language + resume */
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-height:38px;padding:0 13px;border-radius:999px;border:0;background:none;color:var(--ink2);font:500 13px var(--mono)}
+.lang button[aria-pressed=true]{background:#fff;color:#000}
+.lang .ls{display:none}
+.nav-cv{min-height:44px}
+.cvrow{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:26px}
+.cvrow h3{font-size:24px}.cvrow .lead{margin-top:6px;font-size:15px}
+.cvlinks,.cvpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cvlinks a,.cvpick a{display:flex;flex-direction:column;gap:4px;border:1px solid #fff;border-radius:12px;padding:16px 18px;text-decoration:none;font-weight:600;transition:background .2s,color .2s}
+.cvlinks a:hover,.cvpick a:hover,.cvpick a:focus-visible{background:#fff;color:#000}
+.cvlinks small,.cvpick small{font:12px var(--mono);color:var(--ink3);font-weight:400}
+.cvlinks a:hover small,.cvpick a:hover small{color:#555}
+.cvpick b{font:600 20px "Space Grotesk",sans-serif}
+.cvpick{margin-top:6px}
+@media(max-width:1380px){.nav-speed{display:none}}@media(max-width:1240px){.nav-cv{display:none}}
+.nl{flex-wrap:nowrap}.nl a{white-space:nowrap;padding:8px 7px;font-size:13.5px}.nav-cv{white-space:nowrap}
+@media(max-width:1100px){.nl{display:none;position:absolute;top:62px;left:0;right:0;background:#000;flex-direction:column;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}.nl.open{display:flex}.nl a{font-size:15px;padding:10px}.mbtn{display:inline-grid;place-items:center}}
+@media(max-width:820px){.cvrow{grid-template-columns:1fr}}
+@media(max-width:480px){.lang .lf{display:none}.lang .ls{display:inline}.cvlinks,.cvpick{grid-template-columns:1fr}}
 /* tech panel */
 .tp{margin-top:34px;border:1px solid rgba(255,255,255,.3);border-radius:18px;overflow:hidden;background:#050505;box-shadow:0 0 0 1px #000,0 30px 80px rgba(255,255,255,.04)}
 .tbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0c0c0c}
@@ -231,10 +251,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
   <div class="wrap">
     <a class="logo" href="#inicio">Andres<span>.Diaz</span></a>
     <div class="nl" id="nl">
-      <a href="#constelacion">Constelación</a><a href="#experiencia">Trayectoria</a><a href="#tecnologia">Tecnología</a><a href="#proyectos">Consultoría</a><a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a><a href="#dudas">Dudas</a><a href="#contacto">Contacto</a>
+      <a data-i18n="n1" href="#constelacion">Constelación</a><a data-i18n="n2" href="#experiencia">Trayectoria</a><a data-i18n="n3" href="#tecnologia">Tecnología</a><a data-i18n="n4" href="#proyectos">Consultoría</a><a data-i18n="n5" href="#habilidades">Habilidades</a><a data-i18n="n6" href="#formacion">Formación</a><a data-i18n="n7" href="#dudas">Dudas</a><a data-i18n="n8" href="#contacto">Contacto</a>
     </div>
+    <div class="lang" role="group" aria-label="Idioma" data-i18n-aria="lang"><button type="button" data-lang="es" aria-pressed="true"><span class="lf">Español</span><span class="ls">ES</span></button><button type="button" data-lang="en" aria-pressed="false"><span class="lf">English</span><span class="ls">EN</span></button></div>
+    <button class="btn nav-cv" data-cvopen type="button" data-i18n="cvbtn">Hoja de vida</button>
     <button class="btn pri nav-speed" data-speed type="button">Speedrun</button>
-    <button class="mbtn" id="mbtn" type="button" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <button class="mbtn" id="mbtn" type="button" aria-label="Abrir menú" data-i18n-aria="menu" aria-expanded="false">☰</button>
   </div>
 </nav>
 
@@ -242,50 +264,50 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band hero" id="inicio">
   <div class="wrap">
     <div>
-      <p class="kick">Montería, Córdoba · disponible para cambio de residencia</p>
+      <p data-i18n="heroKick" class="kick">Montería, Córdoba · disponible para cambio de residencia</p>
       <h1>Andrés Felipe Díaz Acosta</h1>
       <p class="roles" aria-live="polite"><span id="role"></span><span class="cursor" aria-hidden="true"></span></p>
-      <p class="lead">Gerente de proyectos y consultor empresarial con más de 4 años en proyectos. Combino PMBOK con Scrum, estructuro costos hasta el nivel de APU, evalúo inversiones y construyo herramientas web que automatizan procesos con IA.</p>
+      <p data-i18n="heroLead" class="lead">Gerente de proyectos y consultor empresarial con más de 4 años en proyectos. Combino PMBOK con Scrum, estructuro costos hasta el nivel de APU, evalúo inversiones y construyo herramientas web que automatizan procesos con IA.</p>
       <div class="ctas">
-        <a class="btn pri" href="#constelacion">Explorar la constelación</a>
-        <button class="btn" data-speed type="button">Speedrun para reclutadores</button>
-        <a class="btn" href="#contacto">Contacto</a>
+        <a data-i18n="cta1" class="btn pri" href="#constelacion">Explorar la constelación</a>
+        <button data-i18n="cta2" class="btn" data-speed type="button">Speedrun para reclutadores</button>
+        <button class="btn" data-cvopen type="button" data-i18n="cta3">Ver hoja de vida (PDF)</button>
       </div>
     </div>
-    <p class="hint">Cada estrella es un proyecto, un logro o una etapa de mi carrera. Tócala para abrirla.</p>
+    <p data-i18n="hint" class="hint">Cada estrella es un proyecto, un logro o una etapa de mi carrera. Tócala para abrirla.</p>
   </div>
 </section>
 
-<section id="constelacion" aria-label="Constelación de proyectos">
+<section id="constelacion" aria-label="Constelación de proyectos" data-i18n-aria="const">
   <div class="stage" id="stage"><svg id="lines" aria-hidden="true"></svg></div>
-  <div class="legend"><span><i></i>Terminado o logro</span><span><i class="o"></i>En curso</span><span>Toca una estrella para ver su ficha</span></div>
+  <div class="legend"><span><i></i><span data-i18n="lg1">Terminado o logro</span></span><span><i class="o"></i><span data-i18n="lg2">En curso</span></span><span data-i18n="lg3">Toca una estrella para ver su ficha</span></div>
 </section>
 
 <section class="band">
   <div class="wrap reveal">
-    <p class="kick">logros</p>
-    <h2>Números con una historia detrás</h2>
+    <p data-i18n="achK" class="kick">logros</p>
+    <h2 data-i18n="achH">Números con una historia detrás</h2>
     <div class="stats" id="stats"></div>
   </div>
 </section>
 
 <section class="band" id="experiencia">
   <div class="wrap reveal">
-    <p class="kick">trayectoria</p>
-    <h2>Trayectoria profesional</h2>
+    <p data-i18n="expK" class="kick">trayectoria</p>
+    <h2 data-i18n="expH">Trayectoria profesional</h2>
     <div class="tl" id="tl"></div>
   </div>
 </section>
 
 <section class="band" id="tecnologia">
   <div class="wrap reveal">
-    <p class="kick">proyectos tecnológicos</p>
-    <h2>Herramientas que he desarrollado</h2>
-    <p class="lead">Aplicaciones web, bots e integraciones construidas para empresas reales, con IA como copiloto. Elige un proyecto para ver su detalle.</p>
+    <p data-i18n="tecK" class="kick">proyectos tecnológicos</p>
+    <h2 data-i18n="tecH">Herramientas que he desarrollado</h2>
+    <p data-i18n="tecL" class="lead">Aplicaciones web, bots e integraciones construidas para empresas reales, con IA como copiloto. Elige un proyecto para ver su detalle.</p>
     <div class="tp">
       <div class="tbar"><i></i><i></i><i></i><span>~/andres/proyectos-tecnologicos</span></div>
       <div class="tbody">
-        <div class="tlist" id="tlist" role="tablist" aria-label="Proyectos tecnológicos"></div>
+        <div class="tlist" id="tlist" role="tablist" aria-label="Proyectos tecnológicos" data-i18n-aria="tlist"></div>
         <div class="tdet" id="tdet" role="tabpanel" aria-live="polite"></div>
       </div>
     </div>
@@ -295,11 +317,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band" id="proyectos">
   <div class="wrap reveal">
     <div class="bar">
-      <div><p class="kick">consultoría</p><h2>Proyectos de consultoría y finanzas</h2><p class="lead" id="psum"></p></div>
-      <div class="filters" role="group" aria-label="Filtrar proyectos">
-        <button data-f="todos" aria-pressed="true">Todos</button>
-                <button data-f="done" aria-pressed="false">Terminados</button>
-        <button data-f="run" aria-pressed="false">En curso</button>
+      <div><p data-i18n="conK" class="kick">consultoría</p><h2 data-i18n="conH">Proyectos de consultoría y finanzas</h2><p class="lead" id="psum"></p></div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos" data-i18n-aria="filt">
+        <button data-f="todos" aria-pressed="true" data-i18n="fAll">Todos</button>
+                <button data-f="done" aria-pressed="false" data-i18n="fDone">Terminados</button>
+        <button data-f="run" aria-pressed="false" data-i18n="fRun">En curso</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
@@ -308,28 +330,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="habilidades">
   <div class="wrap reveal">
-    <p class="kick">competencias</p>
-    <h2>Lo que sé hacer, con la prueba al lado</h2>
-    <div class="skills" id="skills" role="group" aria-label="Competencias"></div>
+    <p data-i18n="skK" class="kick">competencias</p>
+    <h2 data-i18n="skH">Lo que sé hacer, con la prueba al lado</h2>
+    <div class="skills" id="skills" role="group" aria-label="Competencias" data-i18n-aria="skills"></div>
     <div class="proof" id="proof" aria-live="polite"></div>
   </div>
 </section>
 
 <section class="band" id="formacion">
   <div class="wrap reveal">
-    <p class="kick">formación</p>
-    <h2>Educación, investigación y conocimientos</h2>
+    <p data-i18n="eduK" class="kick">formación</p>
+    <h2 data-i18n="eduH">Educación, investigación y conocimientos</h2>
     <div class="edu">
-      <div class="box"><h3>Educación</h3><ul><li><b>Maestría en Administración</b> (en curso) · Universidad Pontificia Bolivariana</li><li><b>Especialización en Gerencia de Proyectos</b> · Universidad Pontificia Bolivariana</li><li><b>Ingeniería Agronómica</b> · Universidad de Córdoba</li></ul></div>
-      <div class="box"><h3>Investigación</h3><ul><li><b>Publicación indexada</b> (UPB) sobre recuperación de áreas degradadas en Tierralta, Córdoba.</li><li><b>Tesis de maestría</b> (en curso): cambios en el desempeño financiero por la implementación del leasing tecnológico en el sector agropecuario de Córdoba.</li></ul></div>
-      <div class="box"><h3>Conocimientos e idiomas</h3><ul><li>Gestión de Proyectos con Metodologías Ágiles</li><li>Business Intelligence · Analítica de Datos con IA</li><li>Power BI (intermedio) · Excel Avanzado</li><li>Español nativo · Inglés avanzado · Portugués intermedio</li></ul></div>
-      <div class="box wide"><h3>Lenguajes y herramientas</h3><p class="tl2">Tiene conocimientos en el uso de estos lenguajes y herramientas, aplicados en los proyectos de este portafolio:</p>
+      <div class="box" data-i18n="eduB1"><h3>Educación</h3><ul><li><b>Maestría en Administración</b> (en curso) · Universidad Pontificia Bolivariana</li><li><b>Especialización en Gerencia de Proyectos</b> · Universidad Pontificia Bolivariana</li><li><b>Ingeniería Agronómica</b> · Universidad de Córdoba</li></ul></div>
+      <div class="box" data-i18n="eduB2"><h3>Investigación</h3><ul><li><b>Publicación indexada</b> (UPB) sobre recuperación de áreas degradadas en Tierralta, Córdoba.</li><li><b>Tesis de maestría</b> (en curso): cambios en el desempeño financiero por la implementación del leasing tecnológico en el sector agropecuario de Córdoba.</li></ul></div>
+      <div class="box" data-i18n="eduB3"><h3>Conocimientos e idiomas</h3><ul><li>Gestión de Proyectos con Metodologías Ágiles</li><li>Business Intelligence · Analítica de Datos con IA</li><li>Power BI (intermedio) · Excel Avanzado</li><li>Español nativo · Inglés avanzado · Portugués intermedio</li></ul></div>
+      <div class="box wide"><h3 data-i18n="toolsH">Lenguajes y herramientas</h3><p data-i18n="toolsP" class="tl2">Tiene conocimientos en el uso de estos lenguajes y herramientas, aplicados en los proyectos de este portafolio:</p>
         <div class="kg">
-          <div><p class="lbl">Desarrollo web</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span><span>Google Apps Script</span></div></div>
-          <div><p class="lbl">Datos y reportes</p><div class="tags"><span>Excel avanzado</span><span>Google Sheets</span><span>Power BI</span><span>SQLite / D1</span><span>SheetJS</span><span>PDF.js</span></div></div>
-          <div><p class="lbl">IA y automatización</p><div class="tags"><span>Claude</span><span>Gemini</span><span>n8n</span><span>WhatsApp Cloud API</span></div></div>
-          <div><p class="lbl">Código y publicación</p><div class="tags"><span>GitHub</span><span>Netlify</span><span>Cloudflare Workers</span><span>Google Drive</span></div></div>
-          <div><p class="lbl">Gestión de proyectos</p><div class="tags"><span>Jira</span><span>Asana</span><span>MS Project</span></div></div>
+          <div><p class="lbl" data-i18n="tg1">Desarrollo web</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span><span>Google Apps Script</span></div></div>
+          <div><p class="lbl" data-i18n="tg2">Datos y reportes</p><div class="tags"><span>Excel avanzado</span><span>Google Sheets</span><span>Power BI</span><span>SQLite / D1</span><span>SheetJS</span><span>PDF.js</span></div></div>
+          <div><p class="lbl" data-i18n="tg3">IA y automatización</p><div class="tags"><span>Claude</span><span>Gemini</span><span>n8n</span><span>WhatsApp Cloud API</span></div></div>
+          <div><p class="lbl" data-i18n="tg4">Código y publicación</p><div class="tags"><span>GitHub</span><span>Netlify</span><span>Cloudflare Workers</span><span>Google Drive</span></div></div>
+          <div><p class="lbl" data-i18n="tg5">Gestión de proyectos</p><div class="tags"><span>Jira</span><span>Asana</span><span>MS Project</span></div></div>
           <div><p class="lbl">ERP</p><div class="tags"><span>Alegra</span><span>Siigo</span><span>TerApps T-ONE</span></div></div>
         </div>
       </div>
@@ -339,8 +361,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 
 <section class="band" id="dudas">
   <div class="wrap reveal">
-    <p class="kick">preguntas de rr. hh.</p>
-    <h2>Las dudas que seguro tienes</h2>
+    <p data-i18n="faqK" class="kick">preguntas de rr. hh.</p>
+    <h2 data-i18n="faqH">Las dudas que seguro tienes</h2>
     <div class="doubts" id="doubts"></div>
   </div>
 </section>
@@ -348,30 +370,42 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 <section class="band" id="contacto" style="padding-top:0">
   <div class="wrap contact reveal">
     <div>
-      <p class="kick">contacto</p>
-      <h2>¿Un proceso que se come las noches de tu equipo?</h2>
-      <p class="lead">Puedo estructurar sus costos, evaluar su viabilidad y automatizarlo, o sumarme a tu equipo para dirigir proyectos.</p>
+      <p data-i18n="ctK" class="kick">contacto</p>
+      <h2 data-i18n="ctH">¿Un proceso que se come las noches de tu equipo?</h2>
+      <p data-i18n="ctL" class="lead">Puedo estructurar sus costos, evaluar su viabilidad y automatizarlo, o sumarme a tu equipo para dirigir proyectos.</p>
     </div>
     <div class="ci">
-      <a href="mailto:andresdiaz.felipe2000@gmail.com"><small>correo</small>andresdiaz.felipe2000@gmail.com</a>
+      <a href="mailto:andresdiaz.felipe2000@gmail.com"><small data-i18n="ctMail">correo</small>andresdiaz.felipe2000@gmail.com</a>
       <a href="https://wa.me/573126228041" target="_blank" rel="noopener"><small>whatsapp</small>+57 312 622 8041</a>
       <a href="https://github.com/andresdiazfelipe2000-oss" target="_blank" rel="noopener"><small>github</small>andresdiazfelipe2000-oss</a>
+    </div>
+    <div class="cvrow">
+      <div><p class="kick" data-i18n="cvK">hoja de vida</p><h3 data-i18n="cvH">Descarga mi hoja de vida</h3><p class="lead" data-i18n="cvL">Disponible en español y en inglés, en formato PDF.</p></div>
+      <div class="cvlinks"><a data-cv="es" href="#" target="_blank" rel="noopener" data-i18n="cvES"><small>PDF · 2 páginas</small>Hoja de vida en español</a><a data-cv="en" href="#" target="_blank" rel="noopener" data-i18n="cvEN"><small>PDF · 2 páginas</small>Hoja de vida en inglés</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>Andrés Felipe Díaz Acosta · Gerente de Proyectos | Coordinador de Proyectos | Finanzas</span><span>Hecho en Córdoba con IA como copiloto · 2026</span></div></footer>
+<footer><div class="wrap"><span data-i18n="ft1">Andrés Felipe Díaz Acosta · Gerente de Proyectos | Coordinador de Proyectos | Finanzas</span><span data-i18n="ft2">Hecho en Córdoba con IA como copiloto · 2026</span></div></footer>
 
 <div class="veil" id="veil"></div>
 <aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="dt" aria-hidden="true">
-  <div class="top"><span id="dk"></span><button class="ib" id="dp" type="button" aria-label="Anterior">←</button><button class="ib" id="dn" type="button" aria-label="Siguiente">→</button><button class="ib" id="dx" type="button" aria-label="Cerrar">×</button></div>
+  <div class="top"><span id="dk"></span><button class="ib" id="dp" type="button" aria-label="Anterior" data-i18n-aria="prev">←</button><button class="ib" id="dn" type="button" aria-label="Siguiente" data-i18n-aria="next">→</button><button class="ib" id="dx" type="button" aria-label="Cerrar" data-i18n-aria="close">×</button></div>
   <div class="sc" id="ds"></div>
 </aside>
 
+<div class="modal" id="cvm" hidden role="dialog" aria-modal="true" aria-labelledby="cvmh">
+  <div class="sheet">
+    <button class="ib" id="cvx" type="button" aria-label="Cerrar" data-i18n-aria="close">×</button>
+    <p class="step">PDF</p><h3 id="cvmh" data-i18n="cvmH">Hoja de vida</h3><p class="tx" data-i18n="cvmP">Elige el idioma en el que quieres leerla. Se abre en PDF en una pestaña nueva.</p>
+    <div class="cvpick"><a data-cv="es" href="#" target="_blank" rel="noopener" data-i18n="cvmES"><b>Español</b><small>Hoja de vida en español · PDF</small></a><a data-cv="en" href="#" target="_blank" rel="noopener" data-i18n="cvmEN"><b>English</b><small>Resume in English · PDF</small></a></div>
+  </div>
+</div>
+
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="sh">
   <div class="sheet">
-    <button class="ib" id="mx" type="button" aria-label="Cerrar">×</button>
+    <button class="ib" id="mx" type="button" aria-label="Cerrar" data-i18n-aria="close">×</button>
     <p class="step" id="ss"></p><h3 id="sh"></h3><p class="tx" id="sp"></p>
     <div class="dots" id="sd"></div>
     <div class="nav2"><button id="sb" type="button">← Anterior</button><button id="sn" class="pri" type="button">Siguiente →</button></div>
@@ -492,9 +526,196 @@ const shot=k=>{
   else if(k==="flow"){b=[["WhatsApp",16],["n8n",152],["ERP",288]].map(([t,x])=>`<rect x="${x}" y="90" width="96" height="66" rx="10" fill="none" stroke="#fff"/><text x="${x+48}" y="128" font-family="monospace" font-size="13" text-anchor="middle" fill="#fff">${t}</text>`).join("")+`<path d="M114 123h36M250 123h36" stroke="#fff" stroke-dasharray="4 4"/>`+[186,202,218].map((y,i)=>L(40+i*10,y,100-i*20)+L(250,y,96-i*14)).join("")}
   else if(k==="dash"){b=[0,1,2,3].map(i=>`<rect x="${12+i*95}" y="36" width="87" height="40" rx="6" fill="#161616"/>`+`<rect x="${22+i*95}" y="56" width="44" height="10" rx="3" fill="#fff"/>`).join("")+`<polyline points="24,220 60,196 96,204 132,170 168,178 204,140 236,126" fill="none" stroke="#fff" stroke-width="2"/>`+[0,1,2,3,4].map(i=>`<rect x="262" y="${100+i*26}" width="${112-i*18}" height="12" fill="#fff" opacity="${.9-i*.15}"/>`).join("")}
   else{b=[[30,40,-4],[150,34,0],[270,40,4]].map(([x,y,r])=>`<g transform="rotate(${r} ${x+50} ${y+90})"><rect x="${x}" y="${y}" width="100" height="180" fill="#111" stroke="#fff" stroke-opacity=".4"/>`+[14,30,42,54,66,78,90,102,114,126,138,150].map((d,j)=>L(x+10,y+d,j?72-(j%3)*8:40,j?.25:.8)).join("")+`</g>`).join("")}
-  return `<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración del entregable"><rect width="400" height="250" fill="#0b0b0b"/><rect width="400" height="24" fill="#1a1a1a"/><circle cx="14" cy="12" r="3.5" fill="#fff" opacity=".6"/><circle cx="26" cy="12" r="3.5" fill="#fff" opacity=".35"/>${b}</svg>`;
+  return `<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U[LANG].illus}"><rect width="400" height="250" fill="#0b0b0b"/><rect width="400" height="24" fill="#1a1a1a"/><circle cx="14" cy="12" r="3.5" fill="#fff" opacity=".6"/><circle cx="26" cy="12" r="3.5" fill="#fff" opacity=".35"/>${b}</svg>`;
 };
 const media=(x,lz)=>x.img?`<div class="media real"><img src="${esc(x.img)}" alt="${esc(x.t)}">${x.cap&&!lz?`<div class="cap">${esc(x.cap)}</div>`:""}</div>`:(x.k?`<div class="media">${shot(x.k)}</div>`:"");
+
+
+const STATS=[
+ ["19,9 MW","Parque solar estructurado","Co-lideré la estructuración y modelación financiera del proyecto fotovoltaico: flujos de caja, viabilidad de la inversión y riesgos de capital."],
+ ["+10 %","Margen neto de una asociación","Plan de eficiencia de costos y optimización de recursos que aumentó en 10 % el margen neto."],
+ ["CPI > 1,0","Gerencia bajo Valor Ganado","Proyecto con cumplimiento total del alcance y un índice de rendimiento del costo superior a 1,0."],
+ ["4","Organizaciones reestructuradas","ASOAGROMIEL, Asopisagro, Activa G.10 y Chocotaltos: planeación financiera, estructura de capital e infraestructura operativa."],
+ ["APU","Cotizador web con costos reales","Costo por máquina con costos fijos y variables, depreciación y energía, para fijar precios de venta rentables."],
+ [String(N.filter(n=>n.tec).length),"Herramientas tecnológicas","Cotizador web, bot de WhatsApp con IA, apps en Apps Script, tablero de cartera y automatización de despachos con n8n."]
+];
+const JOBS=[
+ {w:"Mayo 2026 – actualidad",t:"Gerente de Proyectos",o:"Miles Express S.A.S. · Montería, Córdoba",l:["Estructuré los costos de productos y servicios de los clientes con base en <b>APU</b> y definí sus precios de venta.","Realicé evaluaciones financieras de los proyectos de inversión de los clientes, determinando su viabilidad.","Ejecuté auditorías financieras y apoyé la gestión de inventarios, compras y abastecimiento, incluido el cumplimiento de la normativa de transporte y sus manifiestos de carga.","Lideré iniciativas de innovación y mejora de procesos, implementando <b>tecnología para automatizar</b> la operación de las empresas asesoradas.","Brindé asesoría organizacional: diseño de perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional."]},
+ {w:"Agosto – octubre 2026",t:"Property Manager",o:"SSPARCO LLC · Miami, Florida (EE. UU.) · remoto",l:["Gestioné las solicitudes de los residentes, coordinando proveedores y técnicos para dar solución a cada caso.","Programé y coordiné citas entre técnicos, proveedores y residentes.","Apoyé al área de contabilidad en el pago de nómina de los técnicos contratados.","Hice seguimiento con técnicos y proveedores a los seguros de sus negocios."]},
+ {w:"Agosto 2021 – noviembre 2025",t:"Profesional de Proyectos",o:"Fundación SAECIVI · Montería, Córdoba",l:["Dirigí el ciclo completo de los proyectos combinando PMI (PMBOK) con Scrum.","Elaboré presupuestos hasta el nivel de <b>APU</b> y controlé su ejecución con <b>Valor Ganado (EVM)</b>.","Construí proyecciones y modelos financieros (flujos de caja, TIR, VPN) para evaluar la viabilidad de los proyectos.","Analicé ventas, costos, gastos y rentabilidad para identificar oportunidades de optimización.","Automaticé reportes con IA, diseñé dashboards en Power BI y HTML, y elaboré informes de gestión para la gerencia.","Coordiné equipos interdisciplinarios, articulé entidades públicas y privadas, y mitigué riesgos técnicos, financieros y operativos."]},
+ {w:"Octubre 2022 – abril 2023",t:"Auxiliar de Proyectos (práctica profesional)",o:"URRÁ S.A. E.S.P. · Montería, Córdoba",l:["Apoyé la estructuración, planificación y seguimiento de proyectos en una empresa del sector energético.","Analicé información de ejecución para el control de avance y resultados.","Elaboré informes técnicos, administrativos y de gestión para las áreas responsables."]}
+];
+const SK=[
+ ["Gestión híbrida de proyectos","PMI (PMBOK), metodologías ágiles, Scrum y Waterfall en todo el ciclo del proyecto, de la planeación al cierre."],
+ ["Costos y presupuestos","Costos y presupuestos hasta el nivel de APU, fijación de precios de venta y control con Valor Ganado (EVM). Prueba: el cotizador web basado en APU."],
+ ["Evaluación financiera","Estudios de factibilidad, flujos de caja, TIR, VPN, WACC, EBITDA y ratios de liquidez. Prueba: el parque solar de 19,9 MW y la factibilidad retail."],
+ ["Desarrollo web","Aplicaciones en HTML, CSS y JavaScript instalables como app, con Google Sheets y Apps Script como base de datos, publicadas con GitHub y Netlify."],
+ ["Automatización con IA","Bot de WhatsApp que lee comprobantes con Claude y concilia contra el banco; flujos con n8n; reportes automáticos con IA."],
+ ["Análisis de negocio","Ventas, costos, gastos y rentabilidad; auditoría financiera, inventarios, compras y abastecimiento."],
+ ["Consultoría organizacional","Perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional."],
+ ["Datos y dashboards","Dashboards en Power BI y HTML e informes de gestión para la alta dirección."],
+ ["Conocimiento sectorial","Sector financiero, IT y fintech."],
+ ["Idiomas","Español nativo · Inglés avanzado · Portugués intermedio."]
+];
+const DQ=[
+ ["¿Un agrónomo dirigiendo proyectos de tecnología?","Sí. La agronomía me dio rigor para medir; la especialización y la maestría, la gestión y las finanzas. El cotizador web y el bot con IA de esta página son la prueba."],
+ ["¿De verdad sabes de finanzas?","Estructuro costos hasta el nivel de APU, fijo precios de venta y evalúo proyectos con flujos de caja, TIR, VPN y WACC. Co-lideré un parque solar de 19,9 MW."],
+ ["¿Sabes programar?","Construyo herramientas web funcionales en HTML, JavaScript, Apps Script y Cloudflare Workers, con IA como copiloto. Mi fuerte es entender el proceso y llevarlo a una solución que la gente use."],
+ ["¿Puedes trabajar remoto?","Sí. Trabajé de forma remota para SSPARCO LLC en Miami y tengo disponibilidad para cambio de residencia."],
+ ["¿Qué metodología usas?","Gestión híbrida: PMI (PMBOK) con metodologías ágiles, Scrum y Waterfall según el proyecto, con control por Valor Ganado."],
+ ["¿Qué sectores conoces?","Financiero, IT y fintech, además de experiencia en energía, comercio y organizaciones productivas."]
+];
+const SR=[
+ ["Quién es","Andrés Felipe Díaz Acosta, Gerente de Proyectos en Miles Express S.A.S. y consultor empresarial, con más de 4 años coordinando, ejecutando y cerrando proyectos."],
+ ["Formación","Ingeniero Agrónomo (Universidad de Córdoba), Especialista en Gerencia de Proyectos y estudiante de Maestría en Administración (UPB)."],
+ ["Qué lo diferencia","Costos hasta el nivel de APU y evaluación financiera, unidos al desarrollo de herramientas web y automatizaciones con IA."],
+ ["Resultados","Parque solar de 19,9 MW, +10 % de margen neto, CPI > 1,0, 4 organizaciones reestructuradas, un cotizador web en producción y un bot de conciliación con IA en piloto."],
+ ["Disponibilidad","Disponible para cambio de residencia y trabajo remoto. andresdiaz.felipe2000@gmail.com · +57 312 622 8041"]
+];
+
+/* ================= Traducciones / Translations ================= */
+const PAGES="https://andresdiazfelipe2000-oss.github.io/Portafolio/";
+const CV={es:PAGES+"cv/Hoja-de-vida-Andres-Diaz-ES.pdf",en:PAGES+"cv/Resume-Andres-Diaz-EN.pdf"};
+const CLN={es:CL.map(c=>c.n),en:["Tech development","Finance & costs","Processes & management","Career"]};
+const IMPACT="What it optimizes and achieves";
+const N_EN={
+ cotizador:{lb:"Web quoting tool",ty:"Tech project",t:"Web quoting tool with user roles",sub:"Tercio Creativo S.A.S. · printing and custom products",cap:"Real screenshot of the quoting tool (demo data)",
+  d:"I designed and built the quoting website for a printing company. It calculates the cost of each job per machine, including all fixed and variable costs, to set profitable sales prices.",
+  sec:[["Scope",["Installable app (PWA) with login and two roles: administrator and employee.","Quotes for UV, UV DTF, textile DTF, laser and toner printing, with a PDF of each quote.","Free Google Sheets database with Apps Script; code on GitHub and hosting on Netlify."]],
+       [IMPACT,["Added costs the company was not considering: machinery depreciation and electricity.","Prices based on unit price analysis (UPA), with the margin visible only to administrators.","Quotes in minutes, in a single format for the whole team."]]],
+  ln:[["Open the quoting tool","https://terciocreativo.netlify.app"],["Code on GitHub",GH+"/Cotizador"]]},
+ bot:{lb:"WhatsApp bot + AI",ty:"Tech project",t:"AI-powered bank transfer reconciliation via WhatsApp",sub:"Group of three retail companies · Arboletes, Córdoba",cap:"Real screenshot of the reconciliation dashboard (demo data)",
+  d:"A WhatsApp bot receives a photo of each payment receipt; AI reads the amount, date and reference, assigns it to its company and, at closing, reconciles it against the bank statement and the ERP in a single web dashboard.",
+  sec:[["Scope",["Bot built on the official WhatsApp API, reading receipts with Claude (structured output).","Three checks against the statement: WhatsApp vs Bank, ERP vs Bank, and income with no photo or not recorded.","Reads statements in Excel, CSV and PDF; exports to Excel with one sheet per check."]],
+       [IMPACT,["Replaces almost a full night of manually reviewing photos and typing into Excel.","Flags duplicated, rejected or possibly edited receipts; fake ones end up as “Missing”.","Near-zero running cost: serverless on Cloudflare. Implemented and piloting with a real client."]]],
+  ln:[["Code on GitHub",GH+"/conciliacion-transferencias-bancarias"]]},
+ dotacion:{lb:"PPE & uniforms app",ty:"Tech project",t:"PPE and uniform control app",sub:"Miles Express S.A.S. · consulting",
+  d:"I turned the uniform spreadsheet into a web app with PPE inventory, deliveries per worker, purchases with invoices as support, and delivery records.",
+  sec:[[IMPACT,["Full traceability of every item delivered.","Purchase support and delivery records in one place, audit-ready.","Up-to-date inventory without manual formulas."]]],
+  ln:[["Open the app","https://script.google.com/macros/s/AKfycbwELuNmSF5G6ILsl3h090gNmC-0yBC6OFugv00jOaQb8a6o1EilkpglDHLeXuREHPpDnQ/exec"]]},
+ activos:{lb:"Asset inventory",ty:"Tech project",t:"Asset inventory with traceability",sub:"La Mayorista · Mil Carnes · Ahorramax",
+  d:"Web-based asset inventory tool for three locations, with movement traceability, invoices, photos and daily cut-offs.",
+  sec:[[IMPACT,["Know which assets exist, where they are and who has them.","Photo evidence and invoice for every asset.","Daily cut-offs for continuous improvement. In production."]]],
+  ln:[["Open the app","https://script.google.com/macros/s/AKfycbxFI2gmRMQShGlYycCsuYtIAvkzU43QWgPCWlbY30Rp9_y1ZgkUEaf6fUM6eiqGHQ8dGA/exec"]]},
+ cartera:{lb:"Receivables dashboard",ty:"Tech project",t:"Accounts receivable dashboard",sub:"Business group in Arboletes",
+  d:"Web dashboard fed by ERP exports, keeping the history of every export and the traceability of collection efforts, shared by several people.",
+  sec:[[IMPACT,["Overdue receivables visible by customer and aging.","History of every collection effort.","Information shared through Google Sheets."]]],tg:["HTML / JS","Google Sheets","TerApps ERP"]},
+ solar:{lb:"19.9 MW solar park",ty:"Achievement",t:"19.9 MW solar park",sub:"Financial structuring and modeling",
+  d:"Co-led the financial structuring and modeling of the photovoltaic project: cash flow projections, investment feasibility and capital risk mitigation.",tg:["Cash flows","IRR","NPV","WACC"]},
+ tercio:{lb:"Financial evaluation",ty:"Project",t:"Financial evaluation and sales report",sub:"Tercio Creativo S.A.S.",
+  d:"Feasibility analysis of the custom products workshop: initial investment of 47 items totaling COP 118.9 million, fixed costs, payroll and supplies; sales report comparing actual sales against the UPA.",
+  sec:[[IMPACT,["Investment decision backed by numbers.","Fixed costs and break-even point made visible.","Gaps between selling price and unit cost detected."]]],tg:["Excel","UPA","Financial evaluation"]},
+ retail:{lb:"Retail feasibility",ty:"Achievement",t:"Retail feasibility study",sub:"Shopping center or wholesale store for a client",
+  d:"Performed the financial evaluation with market research, external environment analysis and financial projections, and determined the project's viability and feasibility.",tg:["Market research","Projections","Feasibility"]},
+ margen:{lb:"+10% margin",ty:"Achievement",t:"+10% profitability",sub:"Producer association",
+  d:"Implemented a cost-efficiency and resource optimization plan that increased an association's net margin by 10%.",tg:["Costs","Profitability"]},
+ mudka:{lb:"Reconciliation in Siigo",ty:"Project",t:"Bank reconciliation in Siigo",sub:"Casa Mudka S.A.S.",
+  d:"Reconciliation of the Bancolombia account against the Siigo Nube ERP, with a main Ok / Missing sheet, bank and ERP movements, and a summary.",
+  sec:[[IMPACT,["Differences identified transaction by transaction.","Standard format reusable every month.","Faster, more reliable accounting close."]]],tg:["Siigo","Bancolombia","Spreadsheets"]},
+ esparizos:{lb:"Reconciliation in Alegra",ty:"Project",t:"Bank and cash reconciliation",sub:"Esparizos S.A.S. · hair care and barbershop",
+  d:"Reconciliation of bank and cash against the Alegra ERP, matching by amount and marking Ok / Missing; next phase: sales analysis from invoices.",
+  sec:[[IMPACT,["Daily cash control.","Single Ok / Missing format for bank and cash.","Foundation for analyzing sales by service and customer."]]],tg:["Alegra","Bre-B","Spreadsheets"]},
+ ahorramax:{lb:"Dispatches with n8n",ty:"Tech project",t:"Automated dispatch control",sub:"Proveedora Ahorramax",
+  d:"Dispatch approval via WhatsApp with photos, automatic inventory deduction in the ERP, and reports for the owner. Process mapping completed and proposal presented.",
+  sec:[[IMPACT,["Every box that leaves is verified with a photo.","Fewer inventory losses and mismatches.","Reports with no manual work."]]],tg:["n8n","WhatsApp","TerApps ERP"]},
+ orgs:{lb:"4 organizations",ty:"Achievement",t:"Restructuring of 4 organizations",
+  d:"Coordinated the structural improvement projects of the four organizations, strengthening their financial planning, capital structure and operational infrastructure.",tg:["Financial planning","Capital structure"]},
+ cpi:{lb:"CPI > 1.0",ty:"Achievement",t:"Earned Value Management",sub:"Project with full scope delivered",
+  d:"Led the execution of a project with full scope compliance and a cost performance index (CPI) above 1.0.",tg:["EVM","PMBOK","Cost control"]},
+ miles:{ty:"Experience",t:"Project Manager",sub:"Miles Express S.A.S. · Montería · May 2026 – present",
+  sec:[["Responsibilities",["Structured the costs of clients' products and services based on UPA and set their sales prices.","Performed financial evaluations of clients' investment projects.","Conducted financial audits and supported inventory, purchasing, supply and cargo manifests.","Led innovation initiatives, implementing technology to automate client operations.","Provided organizational consulting: job profiles, processes and culture."]]]},
+ ssparco:{ty:"Experience",t:"Property Manager",sub:"SSPARCO LLC · Miami, Florida · remote · August – October 2026",
+  sec:[["Responsibilities",["Managed resident requests, coordinating vendors and technicians.","Scheduled appointments between technicians, vendors and residents.","Supported accounting with technician payroll.","Followed up on technicians' and vendors' insurance."]]]},
+ saecivi:{ty:"Experience",t:"Project Specialist",sub:"Fundación SAECIVI · Montería · August 2021 – November 2025",
+  sec:[["Responsibilities",["Led the full project life cycle combining PMI (PMBOK) with Scrum.","Prepared budgets down to the UPA level and controlled them with Earned Value Management (EVM).","Built financial models (cash flows, IRR, NPV) to assess feasibility.","Automated reports with AI and designed dashboards in Power BI and HTML.","Coordinated interdisciplinary teams and public and private entities."]]]},
+ urra:{ty:"Experience",t:"Project Assistant (internship)",sub:"URRÁ S.A. E.S.P. · Montería · October 2022 – April 2023",
+  sec:[["Responsibilities",["Supported the structuring, planning and monitoring of energy sector projects.","Analyzed execution data to track progress.","Prepared technical, administrative and management reports."]]]},
+ upb:{lb:"Education",ty:"Education",t:"Education and research",
+  sec:[["Education",["Master of Business Administration (in progress) · UPB","Specialization in Project Management · UPB","B.S. in Agronomic Engineering · Universidad de Córdoba"]],["Research",["Indexed publication on the restoration of degraded lands in Tierralta, Córdoba.","Thesis: financial performance and technology leasing in Córdoba's agricultural sector."]]]},
+ me:{ty:"Profile",sub:"Project Manager | Project Coordinator | Finance",
+  d:"Project manager and business consultant with over 4 years coordinating, executing and closing projects. I combine PMBOK with Scrum, structure costs down to the unit price analysis (UPA) level, evaluate investments, automate processes with AI and present information in dashboards.",
+  sec:[["Industry knowledge",["Financial, IT and fintech sectors."]]],tg:["PMBOK","Scrum","UPA","IRR · NPV","Power BI","AI"],ln:[["GitHub profile",GH]]}
+};
+const D={es:{STATS,JOBS,SK,DQ,SR,R:["Gerente de Proyectos","Coordinador de Proyectos","Finanzas y evaluación de inversiones","Automatización con IA","Desarrollo de herramientas web"]},
+ en:{
+  STATS:[["19.9 MW","Solar park structured","Co-led the financial structuring and modeling of the photovoltaic project: cash flows, investment feasibility and capital risk."],
+   ["+10%","Net margin of an association","Cost-efficiency and resource optimization plan that increased net margin by 10%."],
+   ["CPI > 1.0","Earned Value Management","Project with full scope compliance and a cost performance index above 1.0."],
+   ["4","Organizations restructured","ASOAGROMIEL, Asopisagro, Activa G.10 and Chocotaltos: financial planning, capital structure and operational infrastructure."],
+   ["UPA","Web quoting tool with real costs","Cost per machine with fixed and variable costs, depreciation and energy, to set profitable sales prices."],
+   [STATS[5][0],"Tech tools","Web quoting tool, AI WhatsApp bot, Apps Script apps, receivables dashboard and dispatch automation with n8n."]],
+  JOBS:[{w:"May 2026 – present",t:"Project Manager",o:"Miles Express S.A.S. · Montería, Córdoba",l:["Structured the costs of clients' products and services based on <b>unit price analysis (UPA)</b> and set their sales prices.","Performed financial evaluations of clients' investment projects, determining their feasibility.","Conducted financial audits and supported inventory, purchasing and supply management, including compliance with transportation regulations and cargo manifests.","Led innovation and process improvement initiatives, implementing <b>technology to automate</b> the operations of client companies.","Provided organizational consulting: job profile design, process mapping and strengthening of organizational culture."]},
+   {w:"August – October 2026",t:"Property Manager",o:"SSPARCO LLC · Miami, Florida (USA) · remote",l:["Managed residents' requests, coordinating vendors and technicians to resolve each case.","Scheduled and coordinated appointments between technicians, vendors and residents.","Supported the accounting department with payroll for contracted technicians.","Followed up with technicians and vendors on their business insurance."]},
+   {w:"August 2021 – November 2025",t:"Project Specialist",o:"Fundación SAECIVI · Montería, Córdoba",l:["Led the full project life cycle combining PMI (PMBOK) with Scrum.","Prepared budgets down to the <b>UPA</b> level and controlled their execution with <b>Earned Value Management (EVM)</b>.","Built financial projections and models (cash flows, IRR, NPV) to assess project feasibility.","Analyzed sales, costs, expenses and profitability to identify optimization opportunities.","Automated reports with AI, designed dashboards in Power BI and HTML, and prepared management reports for leadership.","Coordinated interdisciplinary teams, engaged public and private entities, and mitigated technical, financial and operational risks."]},
+   {w:"October 2022 – April 2023",t:"Project Assistant (professional internship)",o:"URRÁ S.A. E.S.P. · Montería, Córdoba",l:["Supported the structuring, planning and monitoring of projects at an energy sector company.","Analyzed execution data to track progress and results.","Prepared technical, administrative and management reports for the responsible departments."]}],
+  SK:[["Hybrid project management","PMI (PMBOK), agile methodologies, Scrum and Waterfall across the full project life cycle, from planning to closing."],
+   ["Costs and budgets","Costs and budgets down to the UPA level, sales pricing and control with Earned Value Management (EVM). Proof: the UPA-based web quoting tool."],
+   ["Financial evaluation","Feasibility studies, cash flows, IRR, NPV, WACC, EBITDA and liquidity ratios. Proof: the 19.9 MW solar park and the retail feasibility study."],
+   ["Web development","Installable HTML, CSS and JavaScript apps using Google Sheets and Apps Script as a database, deployed with GitHub and Netlify."],
+   ["AI automation","WhatsApp bot that reads receipts with Claude and reconciles them against the bank; n8n workflows; AI-automated reports."],
+   ["Business analysis","Sales, costs, expenses and profitability; financial auditing, inventory, purchasing and supply."],
+   ["Organizational consulting","Job profiles, process mapping and strengthening of organizational culture."],
+   ["Data and dashboards","Dashboards in Power BI and HTML and management reports for senior leadership."],
+   ["Industry knowledge","Financial, IT and fintech sectors."],
+   ["Languages","Spanish (native) · English (advanced) · Portuguese (intermediate)."]],
+  DQ:[["An agronomist leading tech projects?","Yes. Agronomy gave me rigor to measure; my specialization and master's gave me management and finance. The web quoting tool and the AI bot on this page are the proof."],
+   ["Do you really know finance?","I structure costs down to the UPA level, set sales prices and evaluate projects with cash flows, IRR, NPV and WACC. I co-led a 19.9 MW solar park."],
+   ["Can you code?","I build working web tools in HTML, JavaScript, Apps Script and Cloudflare Workers, with AI as a copilot. My strength is understanding the process and turning it into a solution people actually use."],
+   ["Can you work remotely?","Yes. I worked remotely for SSPARCO LLC in Miami and I am open to relocation."],
+   ["Which methodology do you use?","Hybrid management: PMI (PMBOK) with agile methodologies, Scrum and Waterfall depending on the project, with Earned Value control."],
+   ["Which industries do you know?","Financial, IT and fintech, plus experience in energy, retail and producer organizations."]],
+  SR:[["Who he is","Andrés Felipe Díaz Acosta, Project Manager at Miles Express S.A.S. and business consultant, with over 4 years coordinating, executing and closing projects."],
+   ["Education","Agronomic Engineer (Universidad de Córdoba), Specialist in Project Management and MBA candidate (UPB)."],
+   ["What sets him apart","Costing down to the UPA level and financial evaluation, combined with building web tools and AI automations."],
+   ["Results","19.9 MW solar park, +10% net margin, CPI > 1.0, 4 organizations restructured, a web quoting tool in production and an AI reconciliation bot in pilot."],
+   ["Availability","Open to relocation and remote work. andresdiaz.felipe2000@gmail.com · +57 312 622 8041"]],
+  R:["Project Manager","Project Coordinator","Finance & investment evaluation","AI automation","Web tool development"]}};
+const U={
+ es:{done:"Terminado",run:"En curso",open:"Abrir ficha →",tapCtx:"toca para ver el contexto",tapBack:"toca para volver",tapAns:"toca para ver la respuesta",
+  priv:"Entregable interno del cliente, sin enlace público.",privT:"Herramienta interna del cliente, sin enlace público.",illus:"Ilustración del entregable",
+  psum:(n,d,r)=>`${n} proyectos de costos, evaluación financiera y conciliación: ${d} terminados y ${r} en curso. Toca una ficha para abrirla.`,
+  next:"Siguiente →",prev:"← Anterior",toConst:"Ver la constelación →",title:"Andrés Díaz · Portafolio"},
+ en:{done:"Completed",run:"In progress",open:"Open details →",tapCtx:"tap for context",tapBack:"tap to go back",tapAns:"tap for the answer",
+  priv:"Internal client deliverable, no public link.",privT:"Internal client tool, no public link.",illus:"Deliverable illustration",
+  psum:(n,d,r)=>`${n} costing, financial evaluation and reconciliation projects: ${d} completed and ${r} in progress. Tap a card to open it.`,
+  next:"Next →",prev:"← Back",toConst:"See the constellation →",title:"Andrés Díaz · Portfolio"}};
+/* Textos fijos del HTML en inglés (el español se toma del propio HTML) */
+const EN={
+ n1:"Constellation",n2:"Career",n3:"Technology",n4:"Consulting",n5:"Skills",n6:"Education",n7:"FAQ",n8:"Contact",cvbtn:"Resume",
+ heroKick:"Montería, Córdoba · open to relocation",
+ heroLead:"Project manager and business consultant with over 4 years in projects. I combine PMBOK with Scrum, structure costs down to the unit price analysis (UPA) level, evaluate investments and build web tools that automate processes with AI.",
+ cta1:"Explore the constellation",cta2:"Recruiter speedrun",cta3:"View resume (PDF)",
+ hint:"Each star is a project, an achievement or a stage of my career. Tap it to open it.",
+ lg1:"Completed or achievement",lg2:"In progress",lg3:"Tap a star to see its details",
+ achK:"achievements",achH:"Numbers with a story behind them",
+ expK:"career",expH:"Professional experience",
+ tecK:"tech projects",tecH:"Tools I have built",tecL:"Web apps, bots and integrations built for real companies, with AI as a copilot. Choose a project to see its details.",
+ conK:"consulting",conH:"Consulting and finance projects",fAll:"All",fDone:"Completed",fRun:"In progress",
+ skK:"competencies",skH:"What I can do, with proof alongside",
+ eduK:"education",eduH:"Education, research and knowledge",
+ eduB1:"<h3>Education</h3><ul><li><b>Master of Business Administration</b> (in progress) · Universidad Pontificia Bolivariana</li><li><b>Specialization in Project Management</b> · Universidad Pontificia Bolivariana</li><li><b>B.S. in Agronomic Engineering</b> · Universidad de Córdoba</li></ul>",
+ eduB2:"<h3>Research</h3><ul><li><b>Indexed publication</b> (UPB) on the restoration of degraded lands in Tierralta, Córdoba.</li><li><b>Master's thesis</b> (in progress): changes in financial performance resulting from technology leasing in Córdoba's agricultural sector.</li></ul>",
+ eduB3:"<h3>Knowledge and languages</h3><ul><li>Agile Project Management</li><li>Business Intelligence · AI-Powered Data Analytics</li><li>Power BI (intermediate) · Advanced Excel</li><li>Spanish native · English advanced · Portuguese intermediate</li></ul>",
+ toolsH:"Technologies and tools",toolsP:"Knowledgeable in the use of these languages and tools, applied in the projects in this portfolio:",
+ tg1:"Web development",tg2:"Data and reporting",tg3:"AI and automation",tg4:"Code and deployment",tg5:"Project management",
+ faqK:"hr questions",faqH:"The questions you probably have",
+ ctK:"contact",ctH:"A process eating up your team's nights?",ctL:"I can structure its costs, assess its feasibility and automate it, or join your team to lead projects.",
+ ctMail:"email",cvK:"resume",cvH:"Download my resume",cvL:"Available in Spanish and English, in PDF format.",
+ cvES:"<small>PDF · 2 pages</small>Spanish resume",cvEN:"<small>PDF · 2 pages</small>English resume",
+ ft1:"Andrés Felipe Díaz Acosta · Project Manager | Project Coordinator | Finance",ft2:"Made in Córdoba with AI as a copilot · 2026",
+ cvmH:"Resume",cvmP:"Choose the language you want to read it in. It opens as a PDF in a new tab.",
+ cvmES:"<b>Español</b><small>Hoja de vida en español · PDF</small>",cvmEN:"<b>English</b><small>Resume in English · PDF</small>",
+ "a:menu":"Open menu","a:prev":"Previous","a:next":"Next","a:close":"Close","a:const":"Project constellation","a:tlist":"Tech projects","a:filt":"Filter projects","a:skills":"Competencies","a:lang":"Language"
+};
+
+/* ================= Estado de idioma ================= */
+let LANG="es";
+try{const s=localStorage.getItem("lang");if(s==="es"||s==="en")LANG=s;else LANG=((navigator.languages&&navigator.languages[0])||navigator.language||"es").toLowerCase().startsWith("es")?"es":"en"}catch(e){LANG=(navigator.language||"es").toLowerCase().startsWith("es")?"es":"en"}
+const ES={};
+document.querySelectorAll("[data-i18n]").forEach(el=>{ES[el.dataset.i18n]=el.innerHTML});
+document.querySelectorAll("[data-i18n-aria]").forEach(el=>{ES["a:"+el.dataset.i18nAria]=el.getAttribute("aria-label")});
+const node=x=>LANG==="en"&&N_EN[x.id]?{...x,...N_EN[x.id]}:x;
+const T=()=>D[LANG],u=()=>U[LANG];
 
 /* ---------- Constelación ---------- */
 const stage=$("stage"),svg=$("lines");
@@ -506,8 +727,11 @@ const pos=x=>{const nm=narrow();
 const EDGES=[];
 CL.forEach((_,i)=>{const g=N.filter(n=>n.c===i).sort((a,b)=>Math.atan2(a.y,a.x)-Math.atan2(b.y,b.x));g.forEach((n,j)=>{if(j)EDGES.push([g[j-1].id,n.id,0])});if(g.length>2)EDGES.push([g[g.length-1].id,g[0].id,0]);EDGES.push(["me",g.reduce((m,n)=>Math.hypot(n.x-(i%2?-1:1),n.y-(i<2?1:-1))<Math.hypot(m.x-(i%2?-1:1),m.y-(i<2?1:-1))?n:m).id,1])});
 stage.insertAdjacentHTML("beforeend",
-  CL.map((c,i)=>`<span class="cname" data-c="${i}">${esc(c.n)}</span>`).join("")+
-  ALL.map(x=>`<button class="star${x.core?" core":""}${isProj(x)&&x.p<100?" run":""}" type="button" data-id="${x.id}" style="--s:${x.s||9}px;--tw:${(2+Math.random()*3).toFixed(1)}s" aria-label="${esc(x.t)}"><span class="dot"></span><span class="lb">${esc(x.lb)}</span></button>`).join(""));
+  CL.map((c,i)=>`<span class="cname" data-c="${i}"></span>`).join("")+
+  ALL.map(x=>`<button class="star${x.core?" core":""}${isProj(x)&&x.p<100?" run":""}" type="button" data-id="${x.id}" style="--s:${x.s||9}px;--tw:${(2+Math.random()*3).toFixed(1)}s"><span class="dot"></span><span class="lb"></span></button>`).join(""));
+const labelStars=()=>{
+  stage.querySelectorAll(".cname").forEach(s=>{s.textContent=CLN[LANG][+s.dataset.c]});
+  stage.querySelectorAll(".star").forEach(b=>{const x=node(ALL.find(n=>n.id===b.dataset.id));b.querySelector(".lb").textContent=x.lb;b.setAttribute("aria-label",x.t)})};
 let drawn=false;
 const layout=()=>{
   const W=stage.clientWidth,H=stage.clientHeight;
@@ -523,20 +747,22 @@ const ro=new ResizeObserver(layout);ro.observe(stage);
 /* ---------- Ficha (drawer) ---------- */
 const dr=$("dr"),veil=$("veil");let cur=-1,lastFocus=null;
 const fill=()=>requestAnimationFrame(()=>dr.querySelectorAll(".fill").forEach(e=>e.style.width=e.dataset.w+"%"));
-const openNode=id=>{
-  cur=ALL.findIndex(n=>n.id===id);const x=ALL[cur];if(!x)return;
-  lastFocus=lastFocus||document.activeElement;
-  $("dk").textContent=`${x.ty}${x.c!==undefined?" · "+CL[x.c].n:""}`;
+const statusPill=x=>`<span class="st ${x.p>=100?"done":""}">${x.p>=100?u().done:u().run}</span>`;
+const linksOr=(x,msg)=>x.ln&&x.ln.length?`<div class="links">${x.ln.map(([l,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:(msg?`<p class="priv">${msg}</p>`:"");
+const secs=x=>(x.sec||[]).map(([l,li])=>`<div><p class="lbl">${esc(l)}</p><ul>${li.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+const tags=(x,n)=>x.tg?`<div class="tags">${x.tg.slice(0,n||99).map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:"";
+const openNode=(id,keep)=>{
+  cur=ALL.findIndex(n=>n.id===id);if(cur<0)return;const x=node(ALL[cur]);
+  if(!keep)lastFocus=lastFocus||document.activeElement;
+  $("dk").textContent=`${x.ty}${x.c!==undefined?" · "+CLN[LANG][x.c]:""}`;
   $("ds").innerHTML=`<h3 id="dt">${esc(x.t)}</h3>${x.sub?`<p class="sub">${esc(x.sub)}</p>`:""}
-   ${isProj(x)?`<div class="prog"><span class="st ${x.p>=100?"done":""}">${x.p>=100?"Terminado":"En curso"}</span><div class="track"><div class="fill" data-w="${x.p}"></div></div><span>${x.p}%</span></div>`:""}
-   ${media(x)}${x.d?`<p>${esc(x.d)}</p>`:""}
-   ${(x.sec||[]).map(([l,li])=>`<div><p class="lbl">${esc(l)}</p><ul>${li.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}
-   ${x.tg?`<div class="tags">${x.tg.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
-   ${x.ln&&x.ln.length?`<div class="links">${x.ln.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:(isProj(x)?`<p class="priv">Entregable interno del cliente, sin enlace público.</p>`:"")}`;
-  $("ds").scrollTop=0;dr.classList.add("open");dr.setAttribute("aria-hidden","false");veil.classList.add("on");fill();
+   ${isProj(x)?`<div class="prog">${statusPill(x)}<div class="track"><div class="fill" data-w="${x.p}"></div></div><span>${x.p}%</span></div>`:""}
+   ${media(x)}${x.d?`<p>${esc(x.d)}</p>`:""}${secs(x)}${tags(x)}${linksOr(x,isProj(x)?u().priv:"")}`;
+  if(!keep)$("ds").scrollTop=0;
+  dr.classList.add("open");dr.setAttribute("aria-hidden","false");veil.classList.add("on");fill();
   stage.querySelectorAll(".star").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
   svg.querySelectorAll(".ln").forEach(l=>l.classList.toggle("on",l.dataset.a===id||l.dataset.b===id));
-  $("dx").focus();};
+  if(!keep)$("dx").focus();};
 const closeNode=()=>{dr.classList.remove("open");dr.setAttribute("aria-hidden","true");veil.classList.remove("on");
   stage.querySelectorAll(".star.on").forEach(b=>b.classList.remove("on"));svg.querySelectorAll(".ln.on").forEach(l=>l.classList.remove("on"));
   if(lastFocus&&lastFocus.focus)lastFocus.focus();lastFocus=null;cur=-1;};
@@ -546,13 +772,14 @@ $("dn").addEventListener("click",()=>openNode(ALL[(cur+1)%ALL.length].id));
 $("dp").addEventListener("click",()=>openNode(ALL[(cur-1+ALL.length)%ALL.length].id));
 
 /* ---------- Roles que se escriben ---------- */
-{const R=["Gerente de Proyectos","Coordinador de Proyectos","Finanzas y evaluación de inversiones","Automatización con IA","Desarrollo de herramientas web"];
- let i=0,j=0,del=false;const el=$("role");
+{let i=0,j=0,del=false;const el=$("role");
  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
- if(still)el.innerHTML="<b>"+R.join(" · ")+"</b>";
- else{const tick=()=>{const w=R[i];j+=del?-1:1;el.innerHTML="&gt; <b>"+esc(w.slice(0,j))+"</b>";
-   if(!del&&j===w.length){del=true;setTimeout(tick,1600);return}
-   if(del&&j===0){del=false;i=(i+1)%R.length}
+ const show=()=>{el.innerHTML="<b>"+T().R.map(esc).join(" · ")+"</b>"};
+ if(still){show();document.addEventListener("langchange",show)}
+ else{document.addEventListener("langchange",()=>{i=0;j=0;del=false});
+   const tick=()=>{const R=T().R,w=R[i%R.length];j+=del?-1:1;el.innerHTML="&gt; <b>"+esc(w.slice(0,j))+"</b>";
+   if(!del&&j>=w.length){del=true;setTimeout(tick,1600);return}
+   if(del&&j<=0){del=false;j=0;i=(i+1)%R.length}
    setTimeout(tick,del?35:70)};tick();}}
 
 /* ---------- Cielo animado ---------- */
@@ -573,101 +800,74 @@ $("dp").addEventListener("click",()=>openNode(ALL[(cur-1+ALL.length)%ALL.length]
    x.globalAlpha=1;if(!still)requestAnimationFrame(frame)};
  frame();}
 
-/* ---------- Cifras ---------- */
-const STATS=[
- ["19,9 MW","Parque solar estructurado","Co-lideré la estructuración y modelación financiera del proyecto fotovoltaico: flujos de caja, viabilidad de la inversión y riesgos de capital."],
- ["+10 %","Margen neto de una asociación","Plan de eficiencia de costos y optimización de recursos que aumentó en 10 % el margen neto."],
- ["CPI > 1,0","Gerencia bajo Valor Ganado","Proyecto con cumplimiento total del alcance y un índice de rendimiento del costo superior a 1,0."],
- ["4","Organizaciones reestructuradas","ASOAGROMIEL, Asopisagro, Activa G.10 y Chocotaltos: planeación financiera, estructura de capital e infraestructura operativa."],
- ["APU","Cotizador web con costos reales","Costo por máquina con costos fijos y variables, depreciación y energía, para fijar precios de venta rentables."],
- [String(N.filter(n=>n.tec).length),"Herramientas tecnológicas","Cotizador web, bot de WhatsApp con IA, apps en Apps Script, tablero de cartera y automatización de despachos con n8n."]
-];
-$("stats").innerHTML=STATS.map(([n,l,c])=>`<button class="flip" type="button" aria-pressed="false"><span class="in"><span class="f"><span class="num">${n}</span><span>${l}</span><span class="h">toca para ver el contexto</span></span><span class="b"><span>${c}</span><span class="h">toca para volver</span></span></span></button>`).join("");
+/* ---------- Secciones que dependen del idioma ---------- */
+const flipCard=(front,back,hint)=>`<button class="flip" type="button" aria-pressed="false"><span class="in"><span class="f">${front}<span class="h">${hint}</span></span><span class="b"><span>${back}</span><span class="h">${u().tapBack}</span></span></span></button>`;
+const renderStats=()=>{$("stats").innerHTML=T().STATS.map(([n,l,c])=>flipCard(`<span class="num">${n}</span><span>${l}</span>`,c,u().tapCtx)).join("")};
+const renderJobs=()=>{$("tl").innerHTML=T().JOBS.map(j=>`<article class="job"><div class="when">${j.w}</div><h3>${j.t}</h3><div class="org">${j.o}</div><ul>${j.l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")};
 
-/* ---------- Experiencia ---------- */
-const JOBS=[
- {w:"Mayo 2026 – actualidad",t:"Gerente de Proyectos",o:"Miles Express S.A.S. · Montería, Córdoba",l:["Estructuré los costos de productos y servicios de los clientes con base en <b>APU</b> y definí sus precios de venta.","Realicé evaluaciones financieras de los proyectos de inversión de los clientes, determinando su viabilidad.","Ejecuté auditorías financieras y apoyé la gestión de inventarios, compras y abastecimiento, incluido el cumplimiento de la normativa de transporte y sus manifiestos de carga.","Lideré iniciativas de innovación y mejora de procesos, implementando <b>tecnología para automatizar</b> la operación de las empresas asesoradas.","Brindé asesoría organizacional: diseño de perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional."]},
- {w:"Agosto – octubre 2026",t:"Property Manager",o:"SSPARCO LLC · Miami, Florida (EE. UU.) · remoto",l:["Gestioné las solicitudes de los residentes, coordinando proveedores y técnicos para dar solución a cada caso.","Programé y coordiné citas entre técnicos, proveedores y residentes.","Apoyé al área de contabilidad en el pago de nómina de los técnicos contratados.","Hice seguimiento con técnicos y proveedores a los seguros de sus negocios."]},
- {w:"Agosto 2021 – noviembre 2025",t:"Profesional de Proyectos",o:"Fundación SAECIVI · Montería, Córdoba",l:["Dirigí el ciclo completo de los proyectos combinando PMI (PMBOK) con Scrum.","Elaboré presupuestos hasta el nivel de <b>APU</b> y controlé su ejecución con <b>Valor Ganado (EVM)</b>.","Construí proyecciones y modelos financieros (flujos de caja, TIR, VPN) para evaluar la viabilidad de los proyectos.","Analicé ventas, costos, gastos y rentabilidad para identificar oportunidades de optimización.","Automaticé reportes con IA, diseñé dashboards en Power BI y HTML, y elaboré informes de gestión para la gerencia.","Coordiné equipos interdisciplinarios, articulé entidades públicas y privadas, y mitigué riesgos técnicos, financieros y operativos."]},
- {w:"Octubre 2022 – abril 2023",t:"Auxiliar de Proyectos (práctica profesional)",o:"URRÁ S.A. E.S.P. · Montería, Córdoba",l:["Apoyé la estructuración, planificación y seguimiento de proyectos en una empresa del sector energético.","Analicé información de ejecución para el control de avance y resultados.","Elaboré informes técnicos, administrativos y de gestión para las áreas responsables."]}
-];
-$("tl").innerHTML=JOBS.map(j=>`<article class="job${j.tech?" tech":""}"><div class="when">${j.w}</div><h3>${j.t}</h3><div class="org">${j.o}</div><ul>${j.l.map(x=>`<li>${x}</li>`).join("")}</ul>${j.ln?`<div class="links">${j.ln.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>`:""}</article>`).join("");
-
-/* ---------- Panel de proyectos tecnológicos ---------- */
 const TP=N.filter(n=>n.tec);let ti=0;
-$("tlist").innerHTML=TP.map((x,i)=>`<button class="ti" role="tab" type="button" data-i="${i}" aria-selected="${i?"false":"true"}"><span class="tn">${String(i+1).padStart(2,"0")}</span><span><b>${esc(x.t)}</b><small>${esc(x.tg.slice(0,3).join(" · "))}</small></span><span class="st ${x.p>=100?"done":""}">${x.p}%</span></button>`).join("");
-const showT=i=>{ti=i;const x=TP[i];
+const renderTList=()=>{$("tlist").innerHTML=TP.map((y,i)=>{const x=node(y);return `<button class="ti" role="tab" type="button" data-i="${i}" aria-selected="${i===ti}"><span class="tn">${String(i+1).padStart(2,"0")}</span><span><b>${esc(x.t)}</b><small>${esc(x.tg.slice(0,3).join(" · "))}</small></span><span class="st ${x.p>=100?"done":""}">${x.p}%</span></button>`}).join("")};
+const showT=(i,quiet)=>{ti=i;const x=node(TP[i]);
   document.querySelectorAll(".ti").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));
   $("tdet").innerHTML=`<div class="tgrid"><div>${media(x)}</div><div class="tinfo"><p class="lbl">${esc(x.sub)}</p><h3>${esc(x.t)}</h3>
-    <div class="prog"><span class="st ${x.p>=100?"done":""}">${x.p>=100?"Terminado":"En curso"}</span><div class="track"><div class="fill" style="width:${x.p}%"></div></div><span>${x.p}%</span></div>
-    <p>${esc(x.d)}</p>${(x.sec||[]).map(([l,li])=>`<div><p class="lbl">${esc(l)}</p><ul>${li.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`).join("")}
-    <div class="tags">${x.tg.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
-    ${x.ln.length?`<div class="links">${x.ln.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>`:`<p class="priv">Herramienta interna del cliente, sin enlace público.</p>`}</div></div>`;
-  $("tdet").classList.remove("swap");void $("tdet").offsetWidth;$("tdet").classList.add("swap");};
+    <div class="prog">${statusPill(x)}<div class="track"><div class="fill" style="width:${x.p}%"></div></div><span>${x.p}%</span></div>
+    <p>${esc(x.d)}</p>${secs(x)}${tags(x)}${linksOr(x,u().privT)}</div></div>`;
+  if(!quiet){$("tdet").classList.remove("swap");void $("tdet").offsetWidth;$("tdet").classList.add("swap")}};
 $("tlist").addEventListener("click",e=>{const b=e.target.closest(".ti");if(b)showT(+b.dataset.i)});
 $("tlist").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();showT((ti+1)%TP.length);document.querySelector(`.ti[data-i="${ti}"]`).focus()}
   if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();showT((ti-1+TP.length)%TP.length);document.querySelector(`.ti[data-i="${ti}"]`).focus()}});
-showT(0);
 
-/* ---------- Índice de proyectos ---------- */
 const PR=N.filter(x=>isProj(x)&&!x.tec),done=PR.filter(x=>x.p>=100).length;
-$("psum").textContent=`${PR.length} proyectos de costos, evaluación financiera y conciliación: ${done} terminados y ${PR.length-done} en curso. Toca una ficha para abrirla.`;
 let f="todos";
-const render=()=>{const list=PR.filter(x=>f==="todos"||(f==="done"&&x.p>=100)||(f==="run"&&x.p<100));
-  $("grid").innerHTML=list.map(x=>`<button class="card" type="button" data-id="${x.id}">${media(x,1)}<span class="body"><span class="prog"><span class="st ${x.p>=100?"done":""}">${x.p>=100?"Terminado":"En curso"}</span><span class="track"><span class="fill" style="display:block;width:${x.p}%"></span></span><span>${x.p}%</span></span><h3>${esc(x.t)}</h3><span class="meta">${esc(x.sub)}</span><span class="tags">${(x.tg||[]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join("")}</span><span class="more">Abrir ficha →</span></span></button>`).join("")};
-document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;document.querySelectorAll(".filters button").forEach(o=>o.setAttribute("aria-pressed",o===b));render()}));
+const renderGrid=()=>{$("psum").textContent=u().psum(PR.length,done,PR.length-done);
+  const list=PR.filter(x=>f==="todos"||(f==="done"&&x.p>=100)||(f==="run"&&x.p<100)).map(node);
+  $("grid").innerHTML=list.map(x=>`<button class="card" type="button" data-id="${x.id}">${media(x,1)}<span class="body"><span class="prog">${statusPill(x)}<span class="track"><span class="fill" style="display:block;width:${x.p}%"></span></span><span>${x.p}%</span></span><h3>${esc(x.t)}</h3><span class="meta">${esc(x.sub)}</span><span class="tags">${(x.tg||[]).slice(0,4).map(t=>`<span>${esc(t)}</span>`).join("")}</span><span class="more">${u().open}</span></span></button>`).join("")};
+document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{f=b.dataset.f;document.querySelectorAll(".filters button").forEach(o=>o.setAttribute("aria-pressed",o===b));renderGrid()}));
 $("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b){lastFocus=b;openNode(b.dataset.id)}});
-render();
 
-/* ---------- Competencias ---------- */
-const SK=[
- ["Gestión híbrida de proyectos","PMI (PMBOK), metodologías ágiles, Scrum y Waterfall en todo el ciclo del proyecto, de la planeación al cierre."],
- ["Costos y presupuestos","Costos y presupuestos hasta el nivel de APU, fijación de precios de venta y control con Valor Ganado (EVM). Prueba: el cotizador web basado en APU."],
- ["Evaluación financiera","Estudios de factibilidad, flujos de caja, TIR, VPN, WACC, EBITDA y ratios de liquidez. Prueba: el parque solar de 19,9 MW y la factibilidad retail."],
- ["Desarrollo web","Aplicaciones en HTML, CSS y JavaScript instalables como app, con Google Sheets y Apps Script como base de datos, publicadas con GitHub y Netlify."],
- ["Automatización con IA","Bot de WhatsApp que lee comprobantes con Claude y concilia contra el banco; flujos con n8n; reportes automáticos con IA."],
- ["Análisis de negocio","Ventas, costos, gastos y rentabilidad; auditoría financiera, inventarios, compras y abastecimiento."],
- ["Consultoría organizacional","Perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional."],
- ["Datos y dashboards","Dashboards en Power BI y HTML e informes de gestión para la alta dirección."],
- ["Conocimiento sectorial","Sector financiero, IT y fintech."],
- ["Idiomas","Español nativo · Inglés avanzado · Portugués intermedio."]
-];
-$("skills").innerHTML=SK.map(([s],i)=>`<button class="sk" type="button" data-i="${i}" aria-pressed="false">${s}</button>`).join("");
-const showSk=i=>{$("proof").innerHTML=`<b>${SK[i][0]}</b><p>${SK[i][1]}</p>`;document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i))};
-$("skills").addEventListener("click",e=>{const b=e.target.closest(".sk");if(b)showSk(b.dataset.i)});showSk(0);
-
-/* ---------- Dudas ---------- */
-const DQ=[
- ["¿Un agrónomo dirigiendo proyectos de tecnología?","Sí. La agronomía me dio rigor para medir; la especialización y la maestría, la gestión y las finanzas. El cotizador web y el bot con IA de esta página son la prueba."],
- ["¿De verdad sabes de finanzas?","Estructuro costos hasta el nivel de APU, fijo precios de venta y evalúo proyectos con flujos de caja, TIR, VPN y WACC. Co-lideré un parque solar de 19,9 MW."],
- ["¿Sabes programar?","Construyo herramientas web funcionales en HTML, JavaScript, Apps Script y Cloudflare Workers, con IA como copiloto. Mi fuerte es entender el proceso y llevarlo a una solución que la gente use."],
- ["¿Puedes trabajar remoto?","Sí. Trabajé de forma remota para SSPARCO LLC en Miami y tengo disponibilidad para cambio de residencia."],
- ["¿Qué metodología usas?","Gestión híbrida: PMI (PMBOK) con metodologías ágiles, Scrum y Waterfall según el proyecto, con control por Valor Ganado."],
- ["¿Qué sectores conoces?","Financiero, IT y fintech, además de experiencia en energía, comercio y organizaciones productivas."]
-];
-$("doubts").innerHTML=DQ.map(([q,a])=>`<button class="flip" type="button" aria-pressed="false"><span class="in"><span class="f"><h3>${q}</h3><span class="h">toca para ver la respuesta</span></span><span class="b"><span>${a}</span><span class="h">toca para volver</span></span></span></button>`).join("");
+let ski=0;
+const renderSkills=()=>{$("skills").innerHTML=T().SK.map(([s],i)=>`<button class="sk" type="button" data-i="${i}" aria-pressed="${i===ski}">${s}</button>`).join("");showSk(ski)};
+const showSk=i=>{ski=+i;const k=T().SK[ski];$("proof").innerHTML=`<b>${k[0]}</b><p>${k[1]}</p>`;document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==ski))};
+$("skills").addEventListener("click",e=>{const b=e.target.closest(".sk");if(b)showSk(b.dataset.i)});
+const renderDoubts=()=>{$("doubts").innerHTML=T().DQ.map(([q,a])=>flipCard(`<h3>${q}</h3>`,a,u().tapAns)).join("")};
 document.addEventListener("click",e=>{const b=e.target.closest(".flip");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
 
 /* ---------- Speedrun ---------- */
-const SR=[
- ["Quién es","Andrés Felipe Díaz Acosta, Gerente de Proyectos en Miles Express S.A.S. y consultor empresarial, con más de 4 años coordinando, ejecutando y cerrando proyectos."],
- ["Formación","Ingeniero Agrónomo (Universidad de Córdoba), Especialista en Gerencia de Proyectos y estudiante de Maestría en Administración (UPB)."],
- ["Qué lo diferencia","Costos hasta el nivel de APU y evaluación financiera, unidos al desarrollo de herramientas web y automatizaciones con IA."],
- ["Resultados","Parque solar de 19,9 MW, +10 % de margen neto, CPI > 1,0, 4 organizaciones reestructuradas, un cotizador web en producción y un bot de conciliación con IA en piloto."],
- ["Disponibilidad","Disponible para cambio de residencia y trabajo remoto. andresdiaz.felipe2000@gmail.com · +57 312 622 8041"]
-];
 let si=0;const md=$("modal");
-const drawS=()=>{$("ss").textContent=`speedrun ${si+1}/${SR.length}`;$("sh").textContent=SR[si][0];$("sp").textContent=SR[si][1];
-  $("sd").innerHTML=SR.map((_,i)=>`<i class="${i<=si?"on":""}"></i>`).join("");$("sb").disabled=si===0;$("sn").textContent=si===SR.length-1?"Ver la constelación →":"Siguiente →"};
+const drawS=()=>{const SR=T().SR;$("ss").textContent=`speedrun ${si+1}/${SR.length}`;$("sh").textContent=SR[si][0];$("sp").textContent=SR[si][1];
+  $("sd").innerHTML=SR.map((_,i)=>`<i class="${i<=si?"on":""}"></i>`).join("");$("sb").disabled=si===0;$("sb").textContent=u().prev;$("sn").textContent=si===SR.length-1?u().toConst:u().next};
 const closeS=()=>{md.hidden=true};
 document.querySelectorAll("[data-speed]").forEach(b=>b.addEventListener("click",()=>{si=0;drawS();md.hidden=false;$("sn").focus()}));
 $("sb").addEventListener("click",()=>{if(si>0){si--;drawS()}});
-$("sn").addEventListener("click",()=>{if(si<SR.length-1){si++;drawS()}else{closeS();$("constelacion").scrollIntoView()}});
+$("sn").addEventListener("click",()=>{if(si<T().SR.length-1){si++;drawS()}else{closeS();$("constelacion").scrollIntoView()}});
 $("mx").addEventListener("click",closeS);md.addEventListener("click",e=>{if(e.target===md)closeS()});
 
+/* ---------- Hoja de vida (PDF) ---------- */
+const cvm=$("cvm");
+const openCV=()=>{cvm.hidden=false;cvm.querySelector(`[data-cv="${LANG}"]`).focus()};
+const closeCV=()=>{cvm.hidden=true};
+document.querySelectorAll("[data-cvopen]").forEach(b=>b.addEventListener("click",openCV));
+$("cvx").addEventListener("click",closeCV);cvm.addEventListener("click",e=>{if(e.target===cvm||e.target.closest("[data-cv]"))setTimeout(closeCV,50)});
+document.querySelectorAll("[data-cv]").forEach(a=>{a.href=CV[a.dataset.cv]});
+
 document.addEventListener("keydown",e=>{
+  if(!cvm.hidden){if(e.key==="Escape")closeCV();return}
   if(!md.hidden){if(e.key==="Escape")closeS();if(e.key==="ArrowRight")$("sn").click();if(e.key==="ArrowLeft")$("sb").click();return}
   if(dr.classList.contains("open")){if(e.key==="Escape")closeNode();if(e.key==="ArrowRight")$("dn").click();if(e.key==="ArrowLeft")$("dp").click()}});
+
+/* ---------- Cambio de idioma ---------- */
+const applyLang=(l,save)=>{
+  LANG=l;document.documentElement.lang=l;document.title=u().title;
+  if(save){try{localStorage.setItem("lang",l)}catch(e){}}
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;const v=l==="en"?EN[k]:ES[k];if(v!==undefined)el.innerHTML=v});
+  document.querySelectorAll("[data-i18n-aria]").forEach(el=>{const k="a:"+el.dataset.i18nAria;const v=l==="en"?EN[k]:ES[k];if(v)el.setAttribute("aria-label",v)});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  labelStars();renderStats();renderJobs();renderTList();showT(ti,true);renderGrid();renderSkills();renderDoubts();
+  if(cur>=0)openNode(ALL[cur].id,true);
+  if(!md.hidden)drawS();
+  document.dispatchEvent(new Event("langchange"));};
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.lang!==LANG)applyLang(b.dataset.lang,true)}));
+applyLang(LANG,false);
 
 /* ---------- Aparición al hacer scroll y menú ---------- */
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.12});
