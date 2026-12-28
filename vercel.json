@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/v/img/:file", "destination": "/img/:file" },
+    { "source": "/v/cv/:file", "destination": "/cv/:file" },
+    { "source": "/v/:codigo", "destination": "/index.html" }
+  ],
+  "headers": [
+    { "source": "/v/:codigo", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ]
+}
