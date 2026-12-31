@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Andrés Díaz · Portafolio</title>
+<meta name="description" content="Andrés Felipe Díaz Acosta, gerente de proyectos: planificación, costos, evaluación financiera y automatización con IA.">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..800&family=Mr+Dafoe&family=Unbounded:wght@400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: tecnológico, nocturno y preciso; un mapa estelar de la carrera de Andrés (paleta: carbón, azul marino y azul cielo; DM Sans)
    IDEA: una carta celeste: cada proyecto, logro y empleo es una estrella unida en constelaciones por área
@@ -41,13 +43,10 @@ nav .wrap{display:flex;align-items:center;gap:14px;min-height:62px;padding:0 max
 .mbtn{display:none;width:46px;height:46px;border-radius:10px;border:1px solid var(--line);background:none}
 /* sky */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
-main,footer,nav{position:relative;z-index:1}
+main,footer{position:relative;z-index:1}
 .hero{padding-top:110px;padding-bottom:10px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end}
 .hero h1{font-size:clamp(38px,6vw,72px);letter-spacing:-.02em}
-.roles{font:500 clamp(16px,2vw,20px) var(--mono);color:var(--ink2);margin-top:16px;min-height:1.6em}
-.roles b{color:#fff;font-weight:500}
-.cursor{display:inline-block;width:.6em;height:1.1em;background:#fff;vertical-align:-3px;margin-left:2px;animation:bl 1s steps(1) infinite}
 @keyframes bl{50%{opacity:0}}
 .hint{font:13px var(--mono);color:var(--ink3);text-align:right}
 .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
@@ -116,17 +115,6 @@ main,footer,nav{position:relative;z-index:1}
 .flip .h{margin-top:auto;font:12px var(--mono);color:var(--ink3)}
 .flip .b .h{color:#666}
 /* experience */
-.tl{margin-top:36px;border-left:1px solid var(--line);margin-left:6px}
-.job{position:relative;padding:0 0 36px 32px}
-.job::before{content:"";position:absolute;left:-5px;top:8px;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
-.job.tech::before{background:#000;border:1.5px solid #fff}
-.job .when{font:13px var(--mono);color:var(--ink3)}
-.job h3{font-size:23px;margin-top:4px}
-.job .org{color:var(--ink2);margin:4px 0 12px}
-.job ul{margin:0;padding-left:18px;color:#e0e0e0}
-.job li{margin:5px 0}
-.job li b{color:#fff}
-.job .links{margin-top:12px}
 /* language + resume */
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
 .lang button{min-height:38px;padding:0 13px;border-radius:999px;border:0;background:none;color:var(--ink2);font:500 13px var(--mono)}
@@ -147,31 +135,7 @@ main,footer,nav{position:relative;z-index:1}
 @media(max-width:1100px){.nl{display:none;position:absolute;top:62px;left:0;right:0;background:#000;flex-direction:column;padding:10px max(5vw,16px);border-bottom:1px solid var(--line)}.nl.open{display:flex}.nl a{font-size:15px;padding:10px}.mbtn{display:inline-grid;place-items:center}}
 @media(max-width:820px){.cvrow{grid-template-columns:1fr}}
 @media(max-width:480px){.lang .lf{display:none}.lang .ls{display:inline}.cvlinks,.cvpick{grid-template-columns:1fr}}
-/* tech panel */
-.tp{margin-top:34px;border:1px solid rgba(255,255,255,.3);border-radius:18px;overflow:hidden;background:#050505;box-shadow:0 0 0 1px #000,0 30px 80px rgba(255,255,255,.04)}
-.tbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);background:#0c0c0c}
-.tbar i{width:10px;height:10px;border-radius:50%;border:1px solid #fff;opacity:.6}
-.tbar span{font:12px var(--mono);color:var(--ink3);margin-left:10px}
-.tbody{display:grid;grid-template-columns:320px minmax(0,1fr)}
-.tlist{border-right:1px solid var(--line);display:flex;flex-direction:column}
-.ti{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;text-align:left;padding:16px 18px;border:0;border-bottom:1px solid var(--line);background:none;transition:background .2s}
-.ti:hover{background:#111}
-.ti[aria-selected=true]{background:#fff;color:#000}
-.ti[aria-selected=true] small,.ti[aria-selected=true] .tn{color:#555}
-.ti[aria-selected=true] .st{border-color:#000}.ti[aria-selected=true] .st.done{background:#000;color:#fff}
-.tn{font:12px var(--mono);color:var(--ink3)}
-.ti b{display:block;font:600 15px/1.3 "DM Sans",sans-serif}
-.ti small{display:block;font:11.5px var(--mono);color:var(--ink3);margin-top:3px}
-.tdet{padding:24px}
-.tdet.swap{animation:sw .45s ease}
 @keyframes sw{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.tgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;align-items:start}
-.tinfo{display:flex;flex-direction:column;gap:14px}
-.tinfo h3{font-size:26px}
-.tinfo ul{margin:0;padding-left:18px;color:#e0e0e0;font-size:15px}.tinfo li{margin:4px 0}
-@media(max-width:1020px){.tgrid{grid-template-columns:1fr}}
-@media(max-width:760px){.tbody{grid-template-columns:1fr}.tlist{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;border-right:0;border-bottom:1px solid var(--line)}
-  .ti{flex:none;width:250px;scroll-snap-align:start;border-bottom:0;border-right:1px solid var(--line)}.tdet{padding:18px}}
 /* projects */
 .bar{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:26px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -250,8 +214,6 @@ h3{font-weight:700;letter-spacing:-.015em}
 .hero h1{text-shadow:0 0 40px rgba(190,230,255,.18)}
 .kick{color:var(--sky);font-weight:600;letter-spacing:.02em}
 .kick::before{color:var(--sky2)}
-.roles b{color:var(--sky3)}
-.cursor{background:var(--sky)}
 a{color:var(--sky2)}
 .btn{border-color:rgba(255,255,255,.15);background:var(--card);color:var(--ink)}
 .btn:hover{background:#1d2027;color:#fff;border-color:rgba(154,216,255,.5)}
@@ -285,16 +247,6 @@ nav{background:rgba(18,20,26,.85)}
 .num{color:#fff;font-weight:800;letter-spacing:-.03em}
 .flip .b{background:var(--grad);color:#fff}
 .flip .b .h{color:var(--sky2)}
-.job::before{background:var(--sky);box-shadow:0 0 12px rgba(56,189,248,.8)}
-.tl{border-color:rgba(154,216,255,.2)}
-.job li b{color:var(--sky3)}
-.tp{background:var(--zone);border-color:rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(10,61,125,.18)}
-.tbar{background:var(--card)}
-.tbar i{border-color:var(--sky2)}
-.ti:hover{background:var(--card)}
-.ti[aria-selected=true]{background:var(--grad);color:#fff}
-.ti[aria-selected=true] small,.ti[aria-selected=true] .tn{color:var(--sky3)}
-.ti[aria-selected=true] .st{border-color:var(--sky3);color:var(--sky3)}.ti[aria-selected=true] .st.done{background:rgba(190,230,255,.15);color:#fff}
 .filters button,.sk{background:var(--card);border-color:rgba(255,255,255,.12)}
 .filters button[aria-pressed=true],.sk[aria-pressed=true]{background:var(--grad);color:#fff;border-color:rgba(154,216,255,.4)}
 .card{background:var(--card)}
@@ -316,10 +268,308 @@ nav{background:rgba(18,20,26,.85)}
 .veil{background:rgba(5,6,8,.6)}
 footer{border-color:var(--line)}
 button:focus-visible,a:focus-visible{outline-color:var(--sky)}
+
+/* ===== v3 · Movimiento: partículas, tablero de cifras, recorrido del comprobante y Gantt de carrera =====
+   Azul cielo = lo que está hecho o activo. Coral = la señal: sol, hito, alerta, hoy. */
+:root{--coral:#ff8a66;--disp:"Unbounded","DM Sans",system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--soft:rgba(154,216,255,.16)}
+h1,h2,.num,.sheet h3{font-family:var(--disp);font-weight:600;letter-spacing:-.03em}
+h2{font-size:clamp(27px,3.7vw,48px);line-height:1.12;max-width:20ch}
+.kick{font-size:15px;letter-spacing:0}.kick::before{content:none}
+.band{padding-block:clamp(72px,10vw,150px)}
+.wrap{max-width:1240px}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:linear-gradient(90deg,#0a3d7d,#38bdf8 70%,var(--coral));z-index:60}
+.nl a{position:relative}
+.nl a::after{content:"";position:absolute;left:8px;right:8px;bottom:3px;height:2px;border-radius:2px;background:var(--sky);transform:scaleX(0);transition:transform .35s var(--ease)}
+.nl a.cur{color:#fff}.nl a.cur::after{transform:none}
+.btn{transition:background .2s,border-color .2s,box-shadow .3s,transform .3s var(--ease)}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+
+/* portada */
+.hero{min-height:min(100svh,980px);display:flex;align-items:center;padding-top:96px;padding-bottom:48px;overflow:clip}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:24px;align-items:end;pointer-events:none}
+.hero .wrap>*>*{pointer-events:auto}
+.hero h1{font-size:clamp(35px,5.3vw,80px);line-height:1.04;text-shadow:none}
+.hero h1 .l{display:block;white-space:nowrap}
+.hero h1 i{display:inline-block;font-style:normal;animation:up .9s var(--ease) both;animation-delay:calc(var(--i)*32ms)}
+@keyframes up{from{opacity:0;transform:translateY(.7em) rotate(8deg)}}
+.hero .lead{max-width:50ch}
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.shapes{justify-self:end;width:min(330px,100%);display:grid;gap:2px}
+.shapes button{position:relative;display:block;text-align:left;border:0;background:none;padding:11px 0 11px 16px;color:var(--ink3);min-height:44px;transition:color .3s}
+.shapes button::before,.shapes button::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+.shapes button::after{background:var(--sky);transform:scaleY(0);transform-origin:0 0}
+.shapes b{display:block;font-weight:600;font-size:16px}
+.shapes small{display:grid;grid-template-rows:0fr;font-size:14px;color:var(--ink2);transition:grid-template-rows .5s var(--ease)}
+.shapes small span{overflow:hidden}
+.shapes button:hover{color:#fff}
+.shapes [aria-pressed=true]{color:#fff}
+.shapes [aria-pressed=true] small{grid-template-rows:1fr}
+.shapes [aria-pressed=true]::after{animation:fillY 7s linear both}
+.shapes.hold [aria-pressed=true]::after{animation:none;transform:none}
+@keyframes fillY{to{transform:none}}
+
+/* cinta de herramientas */
+.tape{border-block:1px solid var(--line);background:rgba(18,20,25,.7);overflow:hidden;padding:18px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tape div{display:flex;width:max-content;animation:tape 48s linear infinite}
+.tape:hover div{animation-play-state:paused}
+.tape span{font:500 17px var(--disp);color:#c9d3dd;padding-inline:26px;white-space:nowrap;position:relative}
+.tape span::after{content:"";position:absolute;right:-3px;top:50%;width:6px;height:6px;border-radius:50%;background:var(--sky);transform:translateY(-50%)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* cifras */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;background:none;border:0;border-radius:0;overflow:visible;margin-top:44px}
+.sx{position:relative;overflow:hidden;border-radius:22px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;min-height:400px;transition:transform .5s var(--ease),border-color .3s}
+.sx:hover{transform:translateY(-5px);border-color:rgba(154,216,255,.4)}
+.sx:nth-child(1),.sx:nth-child(5){grid-column:span 2}
+.sx:nth-child(1){background:linear-gradient(#0b2c55,#0d4a86 58%,#12182a)}
+.sx svg{display:block;width:100%;height:190px;flex:none}
+.sx .tx{padding:4px 24px 24px;margin-top:auto}
+.sx .num{display:block;font-size:clamp(30px,3.3vw,50px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sx b{display:block;font-size:17px;line-height:1.3;margin:10px 0 6px}
+.sx p{font-size:14.5px;line-height:1.5;color:var(--ink2)}
+.sx:nth-child(1) p{color:#c3d3e4}
+.sun{transform-box:view-box;transform-origin:250px 230px;transform:rotate(-62deg);transition:transform 2.6s var(--ease)}
+.in .sun{transform:none}
+.glint{animation:glint 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*.22s)}
+@keyframes glint{0%,70%,100%{opacity:0}82%{opacity:.75}}
+.grow{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform 1.3s var(--ease);transition-delay:calc(var(--i)*.14s)}
+.in .grow{transform:none}
+.needle{transform-origin:120px 150px;transform:rotate(-86deg);transition:transform 2s cubic-bezier(.3,1.5,.5,1) .3s}
+.in .needle{transform:rotate(16deg)}
+.dash{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease);transition-delay:calc(var(--i)*.18s)}
+.in .dash{stroke-dashoffset:0}
+.dt{opacity:.13;transition:opacity .35s;transition-delay:calc(var(--i)*11ms)}
+.in .dt{opacity:1}
+.hop{animation:hop 3.6s var(--ease) infinite;animation-delay:calc(var(--i)*.18s)}
+@keyframes hop{0%,40%,100%{transform:none}18%{transform:translateY(-9px)}}
+
+/* constelación */
+#constelacion{padding-bottom:40px}
+#constelacion .head{padding:clamp(60px,8vw,110px) max(5vw,16px) 0}
+#constelacion .head>div{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+#constelacion .hint{font-size:16px;text-align:left;max-width:38ch;color:var(--ink2)}
+.persp{perspective:1300px}
+.stage{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s ease-out}
+.star .lb{font-size:13px;color:#dbe4ec}.star.core .lb{font-size:15px}
+.cname{font-size:14px;opacity:.9}
+.star.core::before,.star.core::after{content:"";position:absolute;top:20px;left:50%;width:64px;height:64px;margin:-32px;border-radius:50%;border:1px solid var(--sky);animation:ring 3.6s ease-out infinite;pointer-events:none}
+.star.core::after{animation-delay:1.8s}
+@keyframes ring{from{transform:scale(.3);opacity:.9}to{transform:scale(2.6);opacity:0}}
+.star.run .dot{border-color:var(--coral);box-shadow:0 0 12px 1px rgba(255,138,102,.55)}
+.legend{font-size:14px;color:var(--ink2)}.legend i.o{border-color:var(--coral)}
+.pulse{fill:var(--sky3)}
+
+/* recorrido del comprobante */
+.trip{background:linear-gradient(#0b0c0e00,#0b2c55 12%,#0a3566 60%,#0b0c0e00);}
+.trip .lead{color:#c3d3e4}
+.tripg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,80px)}
+.scene{position:sticky;top:84px;height:min(620px,calc(100svh - 110px));margin-top:40px;border-radius:28px;background:#081d38;border:1px solid var(--soft);overflow:hidden;perspective:1200px}
+.scene>*{position:absolute;transition:transform 1s var(--ease),opacity .6s}
+.phone{left:50%;top:50%;width:270px;height:500px;margin:-250px 0 0 -135px;border-radius:38px;background:#0b0c0e;border:7px solid #2a3240;padding:16px 12px;overflow:hidden}
+.phone header{font-weight:600;font-size:14px;padding:4px 6px 12px;border-bottom:1px solid var(--line)}
+.phone header small{display:block;color:var(--sky2);font-weight:400;font-size:13px}
+.phone p{position:absolute;left:12px;bottom:18px;max-width:200px;background:#123a68;border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(12px);transition:.5s .9s}
+.scene[data-s="0"].go .phone p{opacity:1;transform:none}
+.rcpt{left:50%;top:50%;width:200px;height:250px;margin:-130px 0 0 -76px;background:#f4f7fa;color:#152033;border-radius:10px;padding:16px;font-size:13px;line-height:1.35;z-index:3;overflow:hidden}
+.rcpt b{display:block;font:600 21px var(--disp);letter-spacing:-.04em;margin:3px 0 12px}
+.rcpt small{display:block;font-size:13px;color:#5a6a7f}
+.rcpt span{display:block;font-weight:600;margin-bottom:7px}
+.rcpt::after{content:"";position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(transparent,rgba(56,189,248,.45));border-bottom:2px solid #0a84c6;transform:translateY(-80px)}
+.scene[data-s="1"] .rcpt::after{animation:scan 2.2s ease-in-out infinite}
+@keyframes scan{to{transform:translateY(260px)}}
+.read{right:7%;top:50%;width:215px;display:grid;gap:9px;transform:translateY(-50%)}
+.read div{background:#0f3157;border:1px solid var(--soft);border-radius:12px;padding:9px 14px;font-weight:600;font-size:15px;line-height:1.35;opacity:0;transform:translateX(-40px);transition:.6s var(--ease);transition-delay:calc(var(--i)*.16s + .3s)}
+.read small{display:block;font-size:13px;color:var(--sky2);font-weight:400}
+.scene[data-s="1"] .read div{opacity:1;transform:none}
+.sheetx{left:6%;right:6%;top:50%;font-size:17px;background:#f4f7fa;color:#152033;border-radius:14px;overflow:hidden;opacity:0;transform:translateY(20%)}
+.sheetx>div{display:grid;grid-template-columns:.75fr .9fr 1.15fr 1fr;gap:6px;padding:0 20px;height:62px;align-items:center;border-bottom:1px solid #dde5ed;font-variant-numeric:tabular-nums}
+.sheetx>div:first-child{background:#0a3d7d;color:#fff;font-weight:600}
+.sheetx .new{background:#d5efff;font-weight:600;transition:background .5s,transform .7s var(--ease) .35s,opacity .5s .35s}
+.sheetx em{font-style:normal;font-weight:600;color:#0a6aa6;opacity:0;transform:scale(.4);transition:.45s var(--ease);transition-delay:calc(var(--i)*.22s + .3s)}
+.sheetx .bad em{color:#c2370c}
+.scene[data-s="0"] .new,.scene[data-s="1"] .new{opacity:0;transform:translateX(-30px)}
+.scene[data-s="2"] .sheetx,.scene[data-s="3"] .sheetx{opacity:1;transform:translateY(-50%)}
+.scene[data-s="3"] em{opacity:1;transform:none}
+.scene[data-s="3"] .new{background:none}
+.scene[data-s="3"] .bad{background:#ffe2d8}
+.scene[data-s="1"] .phone{transform:translateX(-90%) rotateY(30deg) scale(.8);opacity:0}
+.scene[data-s="1"] .rcpt{transform:translateX(-68%) scale(1.12)}
+.scene[data-s="2"] .phone,.scene[data-s="3"] .phone{transform:translateX(-160%);opacity:0}
+.scene[data-s="2"] .rcpt,.scene[data-s="3"] .rcpt{transform:translate(-20%,60px) scale(.15);opacity:0}
+.moon{right:26px;top:22px;font-size:14px;color:var(--sky2);opacity:0;transform:translateY(-14px)}
+.scene[data-s="3"] .moon{opacity:1;transform:none}
+.demo{left:24px;bottom:16px;font-size:13px;color:#8fb0cf}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{min-height:72vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.steps li.on{opacity:1}
+.steps h3{font-size:clamp(23px,2.5vw,34px);line-height:1.15;margin-bottom:12px}
+.steps p{color:#c3d3e4;font-size:17px;max-width:42ch}
+
+/* Gantt de carrera */
+.gantt{margin-top:44px;border-radius:22px;background:var(--card);border:1px solid var(--line);padding:22px clamp(14px,2.5vw,32px) 26px}
+.yrs{display:grid;grid-template-columns:repeat(6,1fr);font-size:14px;color:var(--ink2);border-bottom:1px solid var(--line);padding-bottom:10px}
+.rows{position:relative;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/6))}
+.rows::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 2px);width:2px;background:var(--coral)}
+.gr{display:block;position:relative;width:100%;border:0;background:none;text-align:left;padding:14px 0 12px;border-radius:10px}
+.gr span{display:block;font-size:15px;color:var(--ink2);padding:0 10px 7px;transition:color .3s}
+.gr span b{color:#fff;font-weight:600}
+.gr.r span{text-align:right}
+.gr i{display:block;height:26px;margin-left:calc(var(--a)*1%);width:calc(var(--b)*1%);min-width:12px;border-radius:7px;background:#28577f;transform:scaleX(0);transform-origin:0 50%;transition:transform 1.5s var(--ease),background .3s,box-shadow .3s;transition-delay:calc(var(--i)*.16s),0s,0s}
+.in .gr i{transform:none}
+.gr:hover i{background:#2f7db5}
+.gr[aria-selected=true] i{background:var(--sky);box-shadow:0 0 30px rgba(56,189,248,.4)}
+.jobd{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:20px clamp(24px,5vw,72px);margin-top:34px;min-height:320px}
+.jobd h3{font-size:clamp(24px,2.6vw,34px)}
+.jobd .when{color:var(--sky);font-weight:600;margin-bottom:10px}
+.jobd .org{color:var(--ink2);margin-top:10px}
+.jobd ul{list-style:none;margin:0;padding:0}
+.jobd li{padding:12px 0;border-top:1px solid var(--line);color:#d5dbe1;animation:sw .55s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+.jobd li b{color:var(--sky3)}
+
+/* proyectos */
+.card{border-radius:20px;transition:border-color .25s,transform .5s var(--ease),box-shadow .3s}
+.card:hover{transform:translateY(-6px)}
+.card .media{overflow:hidden}.card .media svg{transition:transform .9s var(--ease)}.card:hover .media svg{transform:scale(1.07)}
+.st,.tags span,.cap,.lbl,.priv,.card .meta,.legend,.ci small,.sheet .step,.cvlinks small,.cvpick small,footer,.flip .h,.tn,.dr .top span{font-size:13px}
+.ink3,.lbl,.cap,.priv,.card .meta,.ci small,.flip .h,.tn,.ti small,.cvlinks small,.cvpick small,footer{color:#94a0ae}
+.fill{transition:width 1.4s var(--ease)}
+
+/* competencias */
+.skg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
+.skills{display:block;margin:0}
+.sk{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;font:500 clamp(17px,1.9vw,25px)/1.25 var(--disp);letter-spacing:-.03em;color:#7d8896;transition:color .3s,padding .5s var(--ease)}
+.sk:hover{color:#fff}
+.sk[aria-pressed=true]{background:none;color:#fff;border-color:var(--sky);padding-left:20px}
+.proof{position:sticky;top:96px;margin:0;border-radius:22px;padding:30px;background:linear-gradient(150deg,#0a3d7d,#0b2c55);min-height:260px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.proof.swap>*{animation:sw .5s var(--ease)}
+.proof b{font-size:25px;line-height:1.2}.proof p{color:#d3e2f1;font-size:17px}
+.box,.doubts .f,.doubts .b{border-radius:20px}
+.box{transition:transform .5s var(--ease),border-color .3s}.box:hover{transform:translateY(-4px);border-color:rgba(154,216,255,.35)}
+
+/* contacto */
+.contact{position:relative;overflow:hidden;border-radius:30px;background:linear-gradient(140deg,#0a3d7d,#0b2c55 55%,#101725);border:0}
+.contact>*{position:relative}
+.contact .orb{position:absolute;right:-160px;top:-200px;width:620px;height:620px;animation:spin 50s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(1turn)}}
+.contact .lead{color:#c9d9ea}
+.ci a,.cvlinks a{background:rgba(8,20,38,.72);transition:transform .4s var(--ease),border-color .3s,background .2s}
+.ci a:hover{transform:translateX(6px)}
+.ci small,.cvlinks small{color:#a9bfd6}
+
+/* entradas */
+.reveal{transform:translateY(46px);transition:opacity .9s,transform 1.1s var(--ease)}
+.reveal>h2,.reveal .bar h2{clip-path:inset(0 0 100% 0);transform:translateY(24px);transition:clip-path 1s var(--ease) .12s,transform 1s var(--ease) .12s}
+.reveal.in>h2,.reveal.in .bar h2{clip-path:inset(-10% -10% -20% -10%);transform:none}
+
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.jobd,.skg{grid-template-columns:1fr}.proof{position:static;min-height:180px;order:-1}}
+@media(max-width:820px){
+ .hero{display:block;min-height:0;padding-top:92px}
+ .hero .wrap{grid-template-columns:1fr;gap:0}
+ #fx{top:auto;bottom:210px;height:340px}
+ .shapes{justify-self:stretch;width:100%;margin-top:350px}
+ .tripg{display:block}
+ .scene{top:70px;height:46svh;min-height:330px;z-index:2;margin-inline:-6px}
+ .phone{scale:.62}.rcpt{scale:.62}.scene[data-s="1"] .rcpt{transform:translateX(-86%) scale(1.1)}
+ .read{right:4%;width:46%;gap:5px}.read div{padding:5px 10px;font-size:14px}
+ .sheetx{left:3%;right:3%;font-size:13px}.sheetx>div{padding:0 9px;height:40px;gap:4px}
+ .steps li{min-height:58svh;justify-content:flex-end;padding-bottom:8svh}
+}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.sx,.sx:nth-child(n){grid-column:auto;min-height:0}.gr span b{display:block}.contact .orb{width:380px;height:380px}}
+@media(max-width:380px){.hero h1{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.reveal>h2,.reveal .bar h2{clip-path:none;transform:none}.tape div{width:auto;flex-wrap:wrap}.stage{transform:none}}
+
+/* ===== v4 · Portada gigante, firma, carrusel 3D, sección clara y camino ===== */
+:root{--sig:"Mr Dafoe","Brush Script MT",cursive}
+.kick{font:400 clamp(27px,2.8vw,38px)/1 var(--sig);color:var(--sky);margin-bottom:6px;transform:rotate(-3deg);transform-origin:0 100%}
+/* firma de entrada */
+#intro{position:fixed;inset:0;z-index:80;background:#0b0c0e;display:grid;place-items:center;pointer-events:none;animation:introOut .7s ease 1.75s forwards}
+#intro span{font:400 clamp(64px,12vw,170px)/1.3 var(--sig);color:var(--sky);padding:0 .3em;transform:rotate(-6deg);clip-path:inset(0 100% 0 0);animation:sign 1.35s cubic-bezier(.5,.1,.3,1) .2s forwards}
+@keyframes sign{to{clip-path:inset(0 -5% 0 0)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+/* portada */
+.hero{min-height:max(720px,min(100svh,1040px));align-items:stretch;padding-top:76px;padding-bottom:26px}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:0;text-align:center;max-width:1480px}
+.hero h1{position:relative;font-size:clamp(50px,11vw,176px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+.hero h1 .l{display:inline-block}.hero h1 .l+.l{margin-left:.2em}
+.intro-on .hero h1 i{animation-delay:calc(var(--i)*40ms + 1.9s)}
+.role2{font:400 clamp(34px,4.6vw,74px)/1 var(--sig);color:var(--sky);transform:rotate(-5deg);margin:-.3em 0 .16em 34%;position:relative;z-index:2;white-space:nowrap}
+.hero .lead{max-width:64ch;margin-top:18px;color:#c3ccd6}
+.hero .where{font-size:15px;color:var(--ink2);margin-top:14px}
+.ctas{justify-content:center;margin-top:20px}
+.shapes{justify-self:auto;width:100%;max-width:1240px;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(22px,4vh,46px)}
+.shapes button{padding:14px 0 0}
+.shapes button::before,.shapes button::after{top:0;left:0;right:0;bottom:auto;width:auto;height:3px}
+.shapes button::after{transform:scaleX(0)}
+@keyframes fillY{to{transform:none}}
+.orbit span{position:absolute;z-index:1;left:var(--x);top:var(--y);translate:calc(var(--mx,0)*var(--d)*1px) calc(var(--my,0)*var(--d)*1px);transition:translate .6s ease-out}
+.orbit svg{display:block;width:var(--z);height:var(--z);padding:calc(var(--z)*.25);border-radius:32%;background:linear-gradient(145deg,#1b3554,#0c1626);border:1px solid rgba(154,216,255,.28);fill:var(--sky3);box-shadow:0 16px 34px rgba(0,0,0,.5);animation:bob 6s ease-in-out infinite alternate;animation-delay:calc(var(--d)*-.13s)}
+.orbit span:nth-child(3n) svg{fill:var(--coral)}
+@keyframes bob{from{transform:translateY(-9px) rotate(-9deg)}to{transform:translateY(11px) rotate(8deg)}}
+/* carrusel 3D */
+.car{margin-top:36px;user-select:none}
+.ring{position:relative;height:calc(min(620px,80vw)*.5875 + 150px);perspective:1500px;touch-action:pan-y;cursor:grab;margin-inline:calc(50% - 50vw);overflow:clip}
+.ring:active{cursor:grabbing}
+.cc{position:absolute;left:50%;top:14px;width:min(620px,80vw);margin-left:calc(min(620px,80vw)/-2);border:1px solid rgba(154,216,255,.2);border-radius:24px;background:#131a24;padding:0;text-align:left;overflow:hidden;transition:transform .85s var(--ease),opacity .6s,border-color .4s;transform:translateX(calc(var(--o)*76%)) translateZ(calc(var(--n)*-190px)) rotateY(calc(var(--o)*-27deg))}
+.cc .media{border:0;border-radius:0;aspect-ratio:16/9.4;pointer-events:none}.cc .media img,.cc .media svg{width:100%;height:100%;object-fit:cover;object-position:top}
+.cc>span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:18px 22px 20px;align-items:center}
+.cc b{font:600 clamp(17px,1.8vw,23px)/1.2 var(--disp);letter-spacing:-.03em}
+.cc small{font-size:14px;color:#a9b6c4;grid-column:1}
+.cc .st{grid-column:2;grid-row:1/3}
+.cc[aria-current=true]{border-color:var(--sky);box-shadow:0 40px 90px rgba(10,61,125,.55)}
+.carb{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:12px}
+.carb .ib{width:52px;height:52px;border-radius:50%}
+.pips{display:flex;gap:2px}.pips button{width:32px;height:44px;border:0;background:none;padding:0}
+.pips button::before{content:"";display:block;height:4px;margin:0 3px;border-radius:4px;background:#33404f;transition:background .3s}.pips [aria-pressed=true]::before{background:var(--sky)}
+/* trayectoria en claro */
+#experiencia{background:#eaf2f9;color:#101a28;border-radius:clamp(28px,4vw,60px);z-index:2}
+#experiencia .kick,#experiencia .when{color:#0a5fa3}
+.gantt{background:#fff;border-color:#d3e0ec}.yrs{color:#4a5a6d;border-color:#d3e0ec}
+.rows{background:repeating-linear-gradient(90deg,#dfe8f1 0 1px,transparent 1px calc(100%/6))}
+.gr span{color:#4a5a6d}.gr span b{color:#101a28}
+.gr i{background:#a9c8e2}.gr:hover i{background:#6fb0dd}.gr[aria-selected=true] i{background:#0a3d7d;box-shadow:0 10px 24px rgba(10,61,125,.3)}
+.jobd .org{color:#4a5a6d}.jobd li{color:#263447;border-color:#cddbe8}.jobd li b{color:#0a3d7d}
+/* camino de formación */
+#formacion{overflow:clip}
+#road{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none}
+#road .bg{stroke:#1b2a3c;stroke-width:3}#road .glow{stroke:#38bdf8;stroke-width:16;opacity:.13;stroke-linecap:round}#road .fg{stroke:var(--sky);stroke-width:4;stroke-linecap:round}#road circle{fill:var(--coral)}
+#formacion .wrap{position:relative}
+.edu{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(120px,20vw,300px)}
+.edu .box:not(.wide){background:none;border:0;padding:0}
+.edu .box:not(.wide) h3{font:600 clamp(24px,2.9vw,40px)/1.1 var(--disp);letter-spacing:-.03em;margin-bottom:18px}
+.edu .box:not(.wide) ul{list-style:none;padding:0;font-size:17px}.edu .box:not(.wide) li{margin:14px 0}
+.edu .box:nth-child(1){grid-area:1/1}.edu .box:nth-child(2){grid-area:2/2}.edu .box:nth-child(3){grid-area:3/1}.edu .wide{margin-top:50px}
+/* cierre */
+.contact{display:block;max-width:none;margin-inline:calc(max(5vw,16px)*-1);border-radius:clamp(28px,4vw,60px) clamp(28px,4vw,60px) 0 0;padding:clamp(60px,9vw,130px) max(5vw,16px) 60px;text-align:center}
+#contacto{padding-bottom:0}footer{border:0}
+.contact .kick{transform-origin:50% 100%;color:var(--sky2)}
+.contact h2{max-width:none;font-size:clamp(46px,13.4vw,220px);line-height:.98;letter-spacing:-.065em;font-weight:700}
+.contact .lead{margin:22px auto 0;font-size:18px}
+.contact .ci{grid-template-columns:1.5fr 1fr 1fr;max-width:1100px;margin:40px auto;text-align:left}
+.ci a:hover{transform:translateY(-4px)}.ci a{color:#fff;font-size:17px}
+.cvrow{max-width:1100px;margin:auto;text-align:left}.cvrow .kick{display:none}.cvrow h3{font:600 23px var(--disp);letter-spacing:-.03em}.cvrow .lead{margin:6px 0 0;font-size:16px}
+.cvlinks a{color:#fff}
+@media(min-width:821px) and (max-height:800px){.hero .lead{margin-top:10px}.shapes{margin-top:18px}.ctas{margin-top:14px}.hero h1{font-size:clamp(50px,min(11vw,19vh),176px)}}
+@media(max-width:820px){
+ .hero{display:flex;min-height:0;padding-top:70px}
+ .hero .wrap{justify-content:flex-start;padding-top:min(74vw,320px)}
+ #fx{top:66px;bottom:auto;height:min(80vw,340px)}
+ .hero h1{font-size:clamp(48px,17.5vw,120px)}.hero h1 .l{display:block}.hero h1 .l+.l{margin-left:0}
+ .role2{margin-left:12%;font-size:clamp(36px,10.5vw,64px)}
+ .shapes{grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:34px}
+ .orbit span:nth-child(n+3){display:none}.orbit svg{width:50px;height:50px;padding:12px}.orbit span:nth-child(1){left:5%;top:15%}.orbit span:nth-child(2){left:82%;top:13%}
+ .tripg>div{display:contents}
+ .edu{grid-template-columns:1fr;gap:44px}.edu .box:nth-child(n){grid-area:auto}.edu .wide{margin-top:0}
+ #road{display:none}
+ .contact .ci{grid-template-columns:1fr}.contact .cvrow{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
 </style>
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
+<div id="bar" aria-hidden="true"></div>
+<script>/* La firma sale una vez por visita */
+try{if(!sessionStorage.getItem("firma")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("firma","1");document.body.classList.add("intro-on");document.body.insertAdjacentHTML('beforeend','<div id="intro" aria-hidden="true"><span>Andrés Díaz</span></div>')}}catch(e){}</script>
 <nav>
   <div class="wrap">
     <a class="logo" href="#inicio">Andres<span>.Diaz</span></a>
@@ -335,30 +585,40 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
 
 <main>
 <section class="band hero" id="inicio">
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="orbit" id="orbit" aria-hidden="true"><span style="--x:11%;--y:20%;--z:62px;--d:34"><svg viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg></span><span style="--x:83%;--y:17%;--z:66px;--d:42"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span style="--x:5%;--y:46%;--z:54px;--d:20"><svg viewBox="0 0 24 24"><path d="M11.858 0c-.978.005-1.913.088-2.736.234C6.7.662 6.26 1.558 6.26 3.21v2.182h5.725v.727H4.111c-1.664 0-3.121 1-3.577 2.903-.526 2.181-.549 3.542 0 5.82.407 1.694 1.379 2.902 3.043 2.902h1.969v-2.616c0-1.89 1.635-3.557 3.576-3.557h5.72c1.591 0 2.862-1.31 2.862-2.91v-5.45c0-1.553-1.309-2.718-2.863-2.977A18 18 0 0 0 11.858 0M8.762 1.755c.591 0 1.074.491 1.074 1.095 0 .601-.483 1.087-1.074 1.087A1.08 1.08 0 0 1 7.688 2.85c0-.604.48-1.095 1.074-1.095m9.656 4.364v2.543c0 1.971-1.671 3.63-3.577 3.63H9.122c-1.566 0-2.862 1.34-2.862 2.91v5.452c0 1.551 1.349 2.464 2.862 2.91 1.813.532 3.55.628 5.72 0 1.44-.418 2.862-1.258 2.862-2.91V18.47h-5.719v-.727h8.582c1.664 0 2.284-1.16 2.862-2.903.598-1.793.573-3.518 0-5.819-.41-1.656-1.196-2.903-2.862-2.903zm-3.216 13.807a1.08 1.08 0 0 1 1.074 1.088c0 .604-.48 1.094-1.074 1.094-.592 0-1.075-.49-1.075-1.094 0-.601.483-1.088 1.075-1.088"/></svg></span><span style="--x:90%;--y:44%;--z:52px;--d:26"><svg viewBox="0 0 24 24"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg></span><span style="--x:22%;--y:10%;--z:44px;--d:16"><svg viewBox="0 0 24 24"><path d="M13.38 3.498c-.27 0-.511.19-.566.465L9.85 18.986a.578.578 0 0 0 .453.678l4.095.826a.58.58 0 0 0 .682-.455l2.963-15.021a.578.578 0 0 0-.453-.678l-4.096-.826a.589.589 0 0 0-.113-.012zm-5.876.098a.576.576 0 0 0-.516.318L.062 17.697a.575.575 0 0 0 .256.774l3.733 1.877a.578.578 0 0 0 .775-.258l6.926-13.781a.577.577 0 0 0-.256-.776L7.762 3.658a.571.571 0 0 0-.258-.062zm11.74.115a.576.576 0 0 0-.576.576v15.426c0 .318.258.578.576.578h4.178a.58.58 0 0 0 .578-.578V4.287a.578.578 0 0 0-.578-.576Z"/></svg></span><span style="--x:73%;--y:9%;--z:46px;--d:24"><svg viewBox="0 0 24 24"><path d="M11.318 12.545H7.91v-1.909h3.41v1.91zM14.728 0v6h6l-6-6zm1.363 10.636h-3.41v1.91h3.41v-1.91zm0 3.273h-3.41v1.91h3.41v-1.91zM20.727 6.5v15.864c0 .904-.732 1.636-1.636 1.636H4.909a1.636 1.636 0 0 1-1.636-1.636V1.636C3.273.732 4.005 0 4.909 0h9.318v6.5h6.5zm-3.273 2.773H6.545v7.909h10.91v-7.91zm-6.136 4.636H7.91v1.91h3.41v-1.91z"/></svg></span><span style="--x:17%;--y:35%;--z:46px;--d:46"><svg viewBox="0 0 24 24"><path d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/></svg></span><span style="--x:78%;--y:36%;--z:44px;--d:14"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></div>
   <div class="wrap">
-    <div>
-      <p data-i18n="heroKick" class="kick">Montería, Córdoba · disponible para cambio de residencia</p>
-      <h1>Andrés Felipe <span class="hl">Díaz Acosta</span></h1>
-      <p class="roles" aria-live="polite"><span id="role"></span><span class="cursor" aria-hidden="true"></span></p>
-      <p data-i18n="heroLead" class="lead">Gerente de proyectos y consultor empresarial con más de 4 años en proyectos. Combino PMBOK con Scrum, estructuro costos hasta el nivel de APU, evalúo inversiones y construyo herramientas web que automatizan procesos con IA.</p>
-      <div class="ctas">
-        <a data-i18n="cta1" class="btn pri" href="#constelacion">Explorar la constelación</a>
-        <button data-i18n="cta2" class="btn" data-speed type="button">Speedrun para reclutadores</button>
-        <button class="btn" data-cvopen type="button" data-i18n="cta3">Ver hoja de vida (PDF)</button>
-      </div>
+    <h1 aria-label="Andrés Felipe Díaz Acosta"><span class="l" aria-hidden="true">Andrés</span><span class="l" aria-hidden="true">Díaz</span></h1>
+    <p class="role2" data-i18n="role2">Gerente de Proyectos</p>
+    <p data-i18n="heroLead" class="lead">Más de 4 años dirigiendo proyectos con PMBOK y Scrum. Estructuro costos hasta el nivel de APU, evalúo inversiones y construyo herramientas web que automatizan procesos con IA.</p>
+    <div class="ctas">
+      <a data-i18n="cta1" class="btn pri" href="#tecnologia">Ver proyectos</a>
+      <button class="btn" data-cvopen type="button" data-i18n="cta3">Ver hoja de vida (PDF)</button>
+      <button data-i18n="cta2" class="btn" data-speed type="button">Speedrun para reclutadores</button>
     </div>
-    <p data-i18n="hint" class="hint">Cada estrella es un proyecto, un logro o una etapa de mi carrera. Tócala para abrirla.</p>
+    <p data-i18n="heroKick" class="where">Montería, Córdoba · disponible para cambio de residencia</p>
+    <div class="shapes" id="shapes" role="group" aria-label="Lo que hago" data-i18n-aria="shapes">
+      <button type="button" aria-pressed="true"><b data-i18n="s1">Dirijo proyectos</b><small><span data-i18n="s1b">Alcance, cronograma, CAPEX y calidad, de principio a fin.</span></small></button>
+      <button type="button" aria-pressed="false"><b data-i18n="s2">Estructuro inversiones</b><small><span data-i18n="s2b">Un parque solar de 19,9 MW, entre otras.</span></small></button>
+      <button type="button" aria-pressed="false"><b data-i18n="s3">Hago rentables los números</b><small><span data-i18n="s3b">Costos hasta APU, precios de venta y Valor Ganado.</span></small></button>
+      <button type="button" aria-pressed="false"><b data-i18n="s4">Automatizo con IA</b><small><span data-i18n="s4b">Un bot que valida ~160 transferencias al día.</span></small></button>
+    </div>
   </div>
 </section>
 
+<div class="tape" aria-hidden="true"><div id="tape"></div></div>
+
 <section id="constelacion" aria-label="Constelación de proyectos" data-i18n-aria="const">
-  <div class="stage" id="stage"><svg id="lines" aria-hidden="true"></svg></div>
+  <div class="head"><div><h2 data-i18n="coH">Toda mi carrera en un solo mapa</h2>
+    <p data-i18n="hint" class="hint">Cada estrella es un proyecto, un logro o una etapa de mi carrera. Tócala para abrirla.</p>
+  </div></div>
+  <div class="persp"><div class="stage" id="stage"><svg id="lines" aria-hidden="true"></svg></div></div>
   <div class="legend"><span><i></i><span data-i18n="lg1">Terminado o logro</span></span><span><i class="o"></i><span data-i18n="lg2">En curso</span></span><span data-i18n="lg3">Toca una estrella para ver su ficha</span></div>
 </section>
 
 <section class="band">
   <div class="wrap reveal">
-    <p data-i18n="achK" class="kick">logros</p>
+    <p data-i18n="achK" class="kick">Logros</p>
     <h2 data-i18n="achH">Números con una historia detrás</h2>
     <div class="stats" id="stats"></div>
   </div>
@@ -366,31 +626,53 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
 
 <section class="band" id="experiencia">
   <div class="wrap reveal">
-    <p data-i18n="expK" class="kick">trayectoria</p>
+    <p data-i18n="expK" class="kick">Trayectoria</p>
     <h2 data-i18n="expH">Trayectoria profesional</h2>
-    <div class="tl" id="tl"></div>
+    <div class="gantt"><div class="yrs" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="rows" id="tl" role="tablist" aria-label="Experiencia laboral" data-i18n-aria="jobs"></div></div>
+    <div class="jobd" id="jobd" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band trip" id="comprobante">
+  <div class="wrap">
+    <div class="reveal"><p class="kick" data-i18n="trK">Así funciona el bot de caja con IA</p>
+    <h2 data-i18n="trH">El viaje de un comprobante de pago</h2>
+    <p class="lead" data-i18n="trL">Lo diseñé para una comercializadora con 7 cajas. Baja y mira qué pasa con cada una de las ~160 transferencias del día.</p></div>
+    <div class="tripg">
+      <div><div class="scene" id="scene" data-s="0" aria-hidden="true">
+        <div class="phone"><header><span data-i18n="phN">Bot de caja</span><small data-i18n="phS">en línea</small></header><p data-i18n="phR">Recibido. Caja 3, $185.000. Cuenta autorizada ✓</p></div>
+        <div class="rcpt"><small data-i18n="rc0">Transferencia exitosa</small><b>$185.000</b><small data-i18n="rc1">Fecha</small><span>14/11 · 10:42</span><small data-i18n="rc2">Referencia</small><span>M4471902</span><small data-i18n="rc3">Cuenta destino</small><span>*** 5521</span></div>
+        <div class="read"><div style="--i:0"><small data-i18n="rd1">Valor</small>$185.000</div><div style="--i:1"><small data-i18n="rc1">Fecha</small>14/11 · 10:42</div><div style="--i:2"><small data-i18n="rc2">Referencia</small>M4471902</div><div style="--i:3"><small data-i18n="rd4">Cuenta del día</small><span data-i18n="rd4b">Autorizada ✓</span></div></div>
+        <div class="sheetx"><div><span data-i18n="sh1">Caja</span><span data-i18n="sh2">Hora</span><span data-i18n="rd1">Valor</span><span data-i18n="sh4">Banco</span></div>
+          <div><span>1</span><span>09:15</span><span>$92.000</span><em style="--i:0">Ok</em></div><div><span>5</span><span>09:58</span><span>$340.000</span><em style="--i:1">Ok</em></div><div class="bad"><span>2</span><span>10:20</span><span>$78.500</span><em style="--i:2" data-i18n="shF">Falta</em></div><div class="new"><span>3</span><span>10:42</span><span>$185.000</span><em style="--i:3">Ok</em></div></div>
+        <div class="moon" data-i18n="moon">Cierre de la noche</div>
+        <div class="demo" data-i18n="demo">Datos de demostración</div>
+      </div></div>
+      <ol class="steps">
+        <li class="on"><h3 data-i18n="t1">La caja envía la foto por WhatsApp</h3><p data-i18n="t1b">Sin instalar nada nuevo. El bot reconoce qué caja escribe y le responde de inmediato.</p></li>
+        <li><h3 data-i18n="t2">La IA lee y valida</h3><p data-i18n="t2b">Extrae valor, fecha y referencia, y verifica que la cuenta destino esté autorizada para ese día. Si no lo está, alerta.</p></li>
+        <li><h3 data-i18n="t3">Se registra solo</h3><p data-i18n="t3b">Cada pago queda en Google Sheets con su caja, fecha y hora. Nadie digita.</p></li>
+        <li><h3 data-i18n="t4">De noche, todo se concilia</h3><p data-i18n="t4b">Un motor en Python cruza cajas, extracto y soportes. Así aparecieron 23 consignaciones sin soporte por $10,58 M.</p></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="band" id="tecnologia">
   <div class="wrap reveal">
-    <p data-i18n="tecK" class="kick">proyectos tecnológicos</p>
+    <p data-i18n="tecK" class="kick">Proyectos tecnológicos</p>
     <h2 data-i18n="tecH">Herramientas que he desarrollado</h2>
-    <p data-i18n="tecL" class="lead">Aplicaciones web, bots e integraciones construidas para empresas reales, con IA como copiloto. Elige un proyecto para ver su detalle.</p>
-    <div class="tp">
-      <div class="tbar"><i></i><i></i><i></i><span>~/andres/proyectos-tecnologicos</span></div>
-      <div class="tbody">
-        <div class="tlist" id="tlist" role="tablist" aria-label="Proyectos tecnológicos" data-i18n-aria="tlist"></div>
-        <div class="tdet" id="tdet" role="tabpanel" aria-live="polite"></div>
-      </div>
-    </div>
+    <p data-i18n="tecL" class="lead">Aplicaciones web, bots e integraciones construidas para empresas reales, con IA como copiloto. Arrastra para recorrerlas y toca la del centro para ver su detalle.</p>
+    <div class="car" id="car"><div class="ring" id="ring" role="group" aria-label="Proyectos tecnológicos" data-i18n-aria="tlist"></div>
+      <div class="carb"><button class="ib" id="cp" type="button" aria-label="Anterior" data-i18n-aria="prev">←</button><div class="pips" id="pips"></div><button class="ib" id="cn" type="button" aria-label="Siguiente" data-i18n-aria="next">→</button></div></div>
   </div>
 </section>
 
 <section class="band" id="proyectos">
   <div class="wrap reveal">
     <div class="bar">
-      <div><p data-i18n="conK" class="kick">consultoría</p><h2 data-i18n="conH">Proyectos de consultoría y finanzas</h2><p class="lead" id="psum"></p></div>
+      <div><p data-i18n="conK" class="kick">Consultoría</p><h2 data-i18n="conH">Proyectos de consultoría y finanzas</h2><p class="lead" id="psum"></p></div>
       <div class="filters" role="group" aria-label="Filtrar proyectos" data-i18n-aria="filt">
         <button data-f="todos" aria-pressed="true" data-i18n="fAll">Todos</button>
                 <button data-f="done" aria-pressed="false" data-i18n="fDone">Terminados</button>
@@ -403,16 +685,17 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
 
 <section class="band" id="habilidades">
   <div class="wrap reveal">
-    <p data-i18n="skK" class="kick">competencias</p>
+    <p data-i18n="skK" class="kick">Competencias</p>
     <h2 data-i18n="skH">Lo que sé hacer, con la prueba al lado</h2>
-    <div class="skills" id="skills" role="group" aria-label="Competencias" data-i18n-aria="skills"></div>
-    <div class="proof" id="proof" aria-live="polite"></div>
+    <div class="skg"><div class="skills" id="skills" role="group" aria-label="Competencias" data-i18n-aria="skills"></div>
+    <div class="proof" id="proof" aria-live="polite"></div></div>
   </div>
 </section>
 
 <section class="band" id="formacion">
+  <svg id="road" aria-hidden="true"></svg>
   <div class="wrap reveal">
-    <p data-i18n="eduK" class="kick">formación</p>
+    <p data-i18n="eduK" class="kick">Formación</p>
     <h2 data-i18n="eduH">Educación, investigación y conocimientos</h2>
     <div class="edu">
       <div class="box" data-i18n="eduB1"><h3>Educación</h3><ul><li><b>Maestría en Administración</b> (en curso) · Universidad Pontificia Bolivariana</li><li><b>Especialización en Gerencia de Proyectos</b> · Universidad Pontificia Bolivariana</li><li><b>Ingeniería Agronómica</b> · Universidad de Córdoba</li></ul></div>
@@ -424,7 +707,7 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
           <div><p class="lbl" data-i18n="tg2">Datos y reportes</p><div class="tags"><span>Excel avanzado</span><span>Google Sheets</span><span>Power BI</span><span>SQLite / D1</span><span>SheetJS</span><span>PDF.js</span><span>pandas</span><span>openpyxl</span></div></div>
           <div><p class="lbl" data-i18n="tg3">IA y automatización</p><div class="tags"><span>Claude (API con visión)</span><span>Ingeniería de prompts</span><span>Gemini</span><span>Make.com</span><span>n8n</span><span>WhatsApp Business Cloud API</span></div></div>
           <div><p class="lbl" data-i18n="tg4">Código y publicación</p><div class="tags"><span>GitHub</span><span>Netlify</span><span>Cloudflare Workers</span><span>Google Drive</span><span>Playwright</span></div></div>
-          <div><p class="lbl" data-i18n="tg5">Gestión de proyectos</p><div class="tags"><span>Jira</span><span>Asana</span><span>MS Project</span></div></div>
+          <div><p class="lbl" data-i18n="tg5">Gestión de proyectos</p><div class="tags"><span>Azure DevOps</span><span>Jira</span><span>Asana</span><span>MS Project</span></div></div>
           <div><p class="lbl">ERP</p><div class="tags"><span>Alegra</span><span>Siigo</span><span>TerApps T-ONE</span></div></div>
         </div>
       </div>
@@ -434,7 +717,7 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
 
 <section class="band" id="dudas">
   <div class="wrap reveal">
-    <p data-i18n="faqK" class="kick">preguntas de rr. hh.</p>
+    <p data-i18n="faqK" class="kick">Preguntas de Recursos Humanos</p>
     <h2 data-i18n="faqH">Las dudas que seguro tienes</h2>
     <div class="doubts" id="doubts"></div>
   </div>
@@ -442,10 +725,11 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
 
 <section class="band" id="contacto" style="padding-top:0">
   <div class="wrap contact reveal">
+    <svg class="orb" viewBox="0 0 620 620" fill="none" stroke="#9ad8ff" aria-hidden="true"><circle cx="310" cy="310" r="140" opacity=".5"/><circle cx="310" cy="310" r="215" opacity=".35" stroke-dasharray="3 9"/><circle cx="310" cy="310" r="295" opacity=".22"/><g stroke="none"><circle cx="310" cy="170" r="9" fill="#ff8a66"/><circle cx="125" cy="420" r="7" fill="#bee6ff"/><circle cx="600" cy="360" r="6" fill="#38bdf8"/></g></svg>
     <div>
-      <p data-i18n="ctK" class="kick">contacto</p>
-      <h2 data-i18n="ctH">¿Un proceso que se come las noches de tu equipo?</h2>
-      <p data-i18n="ctL" class="lead">Puedo estructurar sus costos, evaluar su viabilidad y automatizarlo, o sumarme a tu equipo para dirigir proyectos.</p>
+      <p data-i18n="ctK" class="kick">Contacto</p>
+      <h2 data-i18n="ctH">Hablemos</h2>
+      <p data-i18n="ctL" class="lead">¿Un proceso que se come las noches de tu equipo? Puedo estructurar sus costos, evaluar su viabilidad y automatizarlo, o sumarme a tu equipo para dirigir proyectos.</p>
     </div>
     <div class="ci">
       <a href="mailto:andresdiaz.felipe2000@gmail.com"><small data-i18n="ctMail">correo</small>andresdiaz.felipe2000@gmail.com</a>
@@ -453,7 +737,7 @@ button:focus-visible,a:focus-visible{outline-color:var(--sky)}
       <a href="https://github.com/andresdiazfelipe2000-oss" target="_blank" rel="noopener"><small>github</small>andresdiazfelipe2000-oss</a>
     </div>
     <div class="cvrow">
-      <div><p class="kick" data-i18n="cvK">hoja de vida</p><h3 data-i18n="cvH">Descarga mi hoja de vida</h3><p class="lead" data-i18n="cvL">Disponible en español y en inglés, en formato PDF.</p></div>
+      <div><p class="kick" data-i18n="cvK">Hoja de vida</p><h3 data-i18n="cvH">Descarga mi hoja de vida</h3><p class="lead" data-i18n="cvL">Disponible en español y en inglés, en formato PDF.</p></div>
       <div class="cvlinks"><a data-cv="es" href="#" target="_blank" rel="noopener" data-i18n="cvES"><small>PDF · 2 páginas</small>Hoja de vida en español</a><a data-cv="en" href="#" target="_blank" rel="noopener" data-i18n="cvEN"><small>PDF · 2 páginas</small>Hoja de vida en inglés</a></div>
     </div>
   </div>
@@ -503,7 +787,7 @@ const CORE={w:[50,53],m:[50,6]};
 /* Estrellas: c = constelación, x/y = posición dentro de ella (-1 a 1) */
 const N=[
  {id:"caja",c:0,x:-.3,y:-.95,s:14,lb:"Bot de caja + IA",ty:"Proyecto tecnológico",tec:1,
-  t:"Bot de soportes y control de caja con IA",sub:"Miles Express S.A.S. · comercializadora con 7 cajas · Montería",p:100,k:"caja",
+  t:"Bot de soportes y control de caja con IA",sub:"Miles Xpress S.A.S. · comercializadora con 7 cajas · Montería",p:100,k:"caja",
   d:"Diseñé y desarrollé un bot de WhatsApp con IA para una comercializadora de tecnología: cada caja envía la foto del comprobante, la IA lo lee, valida que la cuenta destino esté autorizada para el día, identifica la caja que pagó y lo registra en Google Sheets con fecha y hora. Cada noche un motor en Python concilia cierres de caja, extracto bancario y soportes.",
   sec:[["Alcance",["Escenario en Make.com con 4 rutas y más de 20 módulos: WhatsApp → Claude → Google Sheets → respuesta automática a la caja.","Lectura de comprobantes con IA de visión, incluso varios en una sola foto, con reglas de negocio en el prompt y salida en JSON.","Identificación de la caja por remitente, por texto (aunque tenga errores) o por proveedor, y menú de 1 a 7 si nada alcanza.","Control de efectivo hacia Caja Gerencia con cuadre diario por caja.","Motor nocturno en Python (pandas, openpyxl, Playwright) que genera conciliación y reportes gerenciales en PDF e imagen.","Protocolo de pruebas QA con 17 casos antes de salir a producción."]],
        ["Qué optimiza y qué se logra",["Registro y validación de ~160 transferencias diarias, sin conciliar a mano desde chats exportados.","Detectó 23 consignaciones sin soporte por $10,58 M, abonos de clientes no registrados e ingresos sin identificar de hasta $4 M.","Alertas inmediatas ante pagos a cuentas no autorizadas.","Costo optimizado a ~6 créditos por comprobante, con un plan de US$16 al mes."]]],
@@ -523,7 +807,7 @@ const N=[
   tg:["WhatsApp Cloud API","Claude (Anthropic)","Cloudflare Workers","D1 / SQLite","SheetJS","PDF.js"],
   ln:[["Código en GitHub",GH+"/conciliacion-transferencias-bancarias"]]},
  {id:"dotacion",c:0,x:.78,y:.2,s:10,lb:"App de dotación y EPP",ty:"Proyecto tecnológico",tec:1,
-  t:"App de control de dotación y EPP",sub:"Miles Express S.A.S. · consultoría",p:100,k:"app",
+  t:"App de control de dotación y EPP",sub:"Miles Xpress S.A.S. · consultoría",p:100,k:"app",
   d:"Pasé el Excel de dotación a una aplicación web con inventario de EPP, entregas por trabajador, compras con factura como soporte y actas de entrega.",
   sec:[["Qué optimiza y qué se logra",["Trazabilidad completa de cada elemento entregado.","Soportes de compra y actas en un solo lugar, listos para auditoría.","Inventario actualizado sin fórmulas manuales."]]],
   tg:["Google Sheets","Apps Script","Google Drive"],
@@ -573,15 +857,15 @@ const N=[
   t:"Gerencia bajo Valor Ganado",sub:"Proyecto con alcance completo",
   d:"Dirigí la ejecución de un proyecto con cumplimiento total del alcance y un índice de rendimiento del costo (CPI) superior a 1,0.",tg:["EVM","PMBOK","Control de costos"]},
 
- {id:"miles",c:3,x:-.7,y:-.55,s:12,lb:"Miles Express",ty:"Experiencia",
-  t:"Gerente de Proyectos",sub:"Miles Express S.A.S. · Montería · mayo 2026 – actualidad",
-  sec:[["Funciones",["Estructuré los costos de productos y servicios de los clientes con base en APU y definí sus precios de venta.","Realicé evaluaciones financieras de proyectos de inversión de los clientes.","Ejecuté auditorías financieras y apoyé inventarios, compras, abastecimiento y manifiestos de carga.","Lideré iniciativas de innovación implementando tecnología para automatizar la operación de las empresas asesoradas.","Diseñé y desarrollé el bot de soportes y control de caja con IA (~160 transferencias diarias).","Brindé asesoría organizacional: perfiles de cargo, procesos y cultura."]]]},
+ {id:"miles",c:3,x:-.7,y:-.55,s:12,lb:"Miles Xpress",ty:"Experiencia",
+  t:"Gerente de Proyectos",sub:"Miles Xpress S.A.S. · Montería · mayo 2026 – actualidad",
+  sec:[["Funciones",["Gestioné proyectos end to end, desde la definición del alcance hasta la puesta en marcha, la capacitación de usuarios y el cierre.","Planifiqué el alcance, el cronograma y el presupuesto de inversión (CAPEX), y aseguré la calidad (QA) de los entregables.","Definí productos mínimos viables (MVP), priorizando las funcionalidades esenciales para validar cada solución antes de ampliar su alcance.","Organicé las ceremonias de Scrum (planificación del sprint, reuniones diarias, revisión y retrospectiva) con Azure DevOps.","Gestioné los riesgos: los identifiqué, evalué su impacto y definí acciones de mitigación.","Articulé a los stakeholders de cada proyecto, alineando expectativas, prioridades y compromisos.","Diseñé y desarrollé un bot de WhatsApp con IA que lee y valida los comprobantes de pago de 7 cajas (~160 transferencias al día) con Make.com, WhatsApp Business API, la API de Claude y Google Sheets.","Construí un motor de conciliación en Python que cruza cierres de caja, extracto y soportes; lideré las pruebas QA (17 casos) y la capacitación de cajeros.","Ejecuté auditorías financieras y apoyé la gestión de inventarios, compras y abastecimiento, incluido el cumplimiento de la normativa de transporte y sus manifiestos de carga."]]]},
  {id:"ssparco",c:3,x:.32,y:-.75,s:9,lb:"SSPARCO LLC",ty:"Experiencia",
   t:"Property Manager",sub:"SSPARCO LLC · Miami, Florida · remoto · agosto – octubre 2026",
   sec:[["Funciones",["Gestioné solicitudes de residentes coordinando proveedores y técnicos.","Programé citas entre técnicos, proveedores y residentes.","Apoyé a contabilidad en el pago de nómina de técnicos.","Hice seguimiento a los seguros de técnicos y proveedores."]]]},
  {id:"saecivi",c:3,x:.78,y:.15,s:12,lb:"Fundación SAECIVI",ty:"Experiencia",
   t:"Profesional de Proyectos",sub:"Fundación SAECIVI · Montería · agosto 2021 – noviembre 2025",
-  sec:[["Funciones",["Dirigí el ciclo completo de los proyectos combinando PMI (PMBOK) con Scrum.","Elaboré presupuestos hasta el nivel de APU y los controlé con Valor Ganado (EVM).","Construí modelos financieros (flujos de caja, TIR, VPN) para evaluar viabilidad.","Automaticé reportes con IA y diseñé dashboards en Power BI y HTML.","Coordiné equipos interdisciplinarios y entidades públicas y privadas."]]]},
+  sec:[["Funciones",["Dirigí el ciclo completo de los proyectos, combinando PMI (PMBOK) con Scrum.","Estructuré los costos de productos y servicios de los clientes y los presupuestos de los proyectos hasta el nivel de APU, definí precios de venta y controlé la ejecución con Valor Ganado (EVM).","Evalué la viabilidad financiera de los proyectos de inversión de los clientes mediante proyecciones y modelos (flujos de caja, TIR, VPN).","Brindé asesoría organizacional: perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional.","Analicé ventas, costos, gastos y rentabilidad para identificar oportunidades de optimización.","Automaticé reportes con IA, diseñé dashboards en Power BI y HTML, y elaboré informes de gestión para la gerencia.","Coordiné equipos interdisciplinarios, articulé a entidades públicas y privadas, y mitigué riesgos técnicos, financieros y operativos."]]]},
  {id:"urra",c:3,x:.05,y:.65,s:9,lb:"URRÁ S.A. E.S.P.",ty:"Experiencia",
   t:"Auxiliar de Proyectos (práctica)",sub:"URRÁ S.A. E.S.P. · Montería · octubre 2022 – abril 2023",
   sec:[["Funciones",["Apoyé la estructuración, planificación y seguimiento de proyectos del sector energético.","Analicé información de ejecución para el control de avance.","Elaboré informes técnicos, administrativos y de gestión."]]]},
@@ -606,6 +890,7 @@ const shot=k=>{
   else if(k==="dash"){b=[0,1,2,3].map(i=>`<rect x="${12+i*95}" y="36" width="87" height="40" rx="6" fill="#161616"/>`+`<rect x="${22+i*95}" y="56" width="44" height="10" rx="3" fill="#fff"/>`).join("")+`<polyline points="24,220 60,196 96,204 132,170 168,178 204,140 236,126" fill="none" stroke="#fff" stroke-width="2"/>`+[0,1,2,3,4].map(i=>`<rect x="262" y="${100+i*26}" width="${112-i*18}" height="12" fill="#fff" opacity="${.9-i*.15}"/>`).join("")}
   else if(k==="caja"){b=[["WhatsApp",10],["Make",108],["Claude",206],["Sheets",304]].map(([t,x])=>`<rect x="${x}" y="70" width="86" height="56" rx="10" fill="none" stroke="#fff"/><text x="${x+43}" y="103" font-family="monospace" font-size="12" text-anchor="middle" fill="#fff">${t}</text>`).join("")+`<path d="M96 98h12M194 98h12M292 98h12" stroke="#fff" stroke-dasharray="3 3"/><rect x="10" y="150" width="380" height="18" fill="#222"/>`+[176,196,216].map((y,i)=>L(16,y,60)+L(96,y,120)+L(236,y,60)+`<rect x="330" y="${y-4}" width="50" height="13" rx="6" fill="${i===1?"none":"#fff"}" stroke="#fff"/>`).join("")}
   else{b=[[30,40,-4],[150,34,0],[270,40,4]].map(([x,y,r])=>`<g transform="rotate(${r} ${x+50} ${y+90})"><rect x="${x}" y="${y}" width="100" height="180" fill="#111" stroke="#fff" stroke-opacity=".4"/>`+[14,30,42,54,66,78,90,102,114,126,138,150].map((d,j)=>L(x+10,y+d,j?72-(j%3)*8:40,j?.25:.8)).join("")+`</g>`).join("")}
+  b=b.replaceAll("monospace","DM Sans, sans-serif").replaceAll('fill="#fff" opacity','fill="#9ad8ff" opacity').replaceAll('fill="#fff"/>','fill="#38bdf8"/>').replaceAll('stroke="#fff"','stroke="#9ad8ff"').replaceAll("#161616","#1b2430").replaceAll("#141414","#171d26").replaceAll("#222","#22304a").replaceAll("#111","#1a2331");
   return `<svg viewBox="0 0 400 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${U[LANG].illus}"><rect width="400" height="250" fill="#121419"/><rect width="400" height="24" fill="#1d2027"/><circle cx="14" cy="12" r="3.5" fill="#fff" opacity=".6"/><circle cx="26" cy="12" r="3.5" fill="#fff" opacity=".35"/>${b}</svg>`;
 };
 const media=(x,lz)=>x.img?`<div class="media real"><img src="${esc(x.img)}" alt="${esc(x.t)}">${x.cap&&!lz?`<div class="cap">${esc(x.cap)}</div>`:""}</div>`:(x.k?`<div class="media">${shot(x.k)}</div>`:"");
@@ -620,9 +905,9 @@ const STATS=[
  [String(N.filter(n=>n.tec).length),"Herramientas tecnológicas","Bot de soportes y caja con IA, cotizador web, bot de conciliación por WhatsApp, apps en Apps Script, tablero de cartera y automatización de despachos con n8n."]
 ];
 const JOBS=[
- {w:"Mayo 2026 – actualidad",t:"Gerente de Proyectos",o:"Miles Express S.A.S. · Montería, Córdoba",l:["Estructuré los costos de productos y servicios de los clientes con base en <b>APU</b> y definí sus precios de venta.","Realicé evaluaciones financieras de los proyectos de inversión de los clientes, determinando su viabilidad.","Ejecuté auditorías financieras y apoyé la gestión de inventarios, compras y abastecimiento, incluido el cumplimiento de la normativa de transporte y sus manifiestos de carga.","Lideré iniciativas de innovación y mejora de procesos, implementando <b>tecnología para automatizar</b> la operación de las empresas asesoradas.","Diseñé y desarrollé un <b>bot de WhatsApp con IA</b> que lee y valida los comprobantes de pago de 7 cajas (~160 transferencias al día), integrando Make.com, la API de WhatsApp Business, la API de Claude y Google Sheets.","Construí un <b>motor de conciliación en Python</b> que cruza cierres de caja, extracto bancario y soportes, y genera reportes gerenciales en PDF e imagen.","Brindé asesoría organizacional: diseño de perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional."]},
+ {w:"Mayo 2026 – actualidad",t:"Gerente de Proyectos",o:"Miles Xpress S.A.S. · Montería, Córdoba",l:["Gestioné proyectos <b>end to end</b>, desde la definición del alcance hasta la puesta en marcha, la capacitación de usuarios y el cierre.","Planifiqué el alcance, el cronograma y el <b>presupuesto de inversión (CAPEX)</b>, y aseguré la calidad (QA) de los entregables.","Definí <b>productos mínimos viables (MVP)</b>, priorizando las funcionalidades esenciales para validar cada solución antes de ampliar su alcance.","Organicé las <b>ceremonias de Scrum</b> (planificación del sprint, reuniones diarias, revisión y retrospectiva) con Azure DevOps.","Gestioné los riesgos: los identifiqué, evalué su impacto y definí acciones de mitigación.","Articulé a los stakeholders de cada proyecto, alineando expectativas, prioridades y compromisos.","Diseñé y desarrollé un <b>bot de WhatsApp con IA</b> que lee y valida los comprobantes de pago de 7 cajas (~160 transferencias al día) con Make.com, WhatsApp Business API, la API de Claude y Google Sheets.","Construí un <b>motor de conciliación en Python</b> que cruza cierres de caja, extracto y soportes; lideré las pruebas QA (17 casos) y la capacitación de cajeros.","Ejecuté auditorías financieras y apoyé la gestión de inventarios, compras y abastecimiento, incluido el cumplimiento de la normativa de transporte y sus manifiestos de carga."]},
  {w:"Agosto – octubre 2026",t:"Property Manager",o:"SSPARCO LLC · Miami, Florida (EE. UU.) · remoto",l:["Gestioné las solicitudes de los residentes, coordinando proveedores y técnicos para dar solución a cada caso.","Programé y coordiné citas entre técnicos, proveedores y residentes.","Apoyé al área de contabilidad en el pago de nómina de los técnicos contratados.","Hice seguimiento con técnicos y proveedores a los seguros de sus negocios."]},
- {w:"Agosto 2021 – noviembre 2025",t:"Profesional de Proyectos",o:"Fundación SAECIVI · Montería, Córdoba",l:["Dirigí el ciclo completo de los proyectos combinando PMI (PMBOK) con Scrum.","Elaboré presupuestos hasta el nivel de <b>APU</b> y controlé su ejecución con <b>Valor Ganado (EVM)</b>.","Construí proyecciones y modelos financieros (flujos de caja, TIR, VPN) para evaluar la viabilidad de los proyectos.","Analicé ventas, costos, gastos y rentabilidad para identificar oportunidades de optimización.","Automaticé reportes con IA, diseñé dashboards en Power BI y HTML, y elaboré informes de gestión para la gerencia.","Coordiné equipos interdisciplinarios, articulé entidades públicas y privadas, y mitigué riesgos técnicos, financieros y operativos."]},
+ {w:"Agosto 2021 – noviembre 2025",t:"Profesional de Proyectos",o:"Fundación SAECIVI · Montería, Córdoba",l:["Dirigí el ciclo completo de los proyectos, combinando PMI (PMBOK) con Scrum.","Estructuré los costos de productos y servicios de los clientes y los presupuestos de los proyectos hasta el nivel de <b>APU</b>, definí precios de venta y controlé la ejecución con <b>Valor Ganado (EVM)</b>.","Evalué la viabilidad financiera de los proyectos de inversión de los clientes mediante proyecciones y modelos (<b>flujos de caja, TIR, VPN</b>).","Brindé asesoría organizacional: perfiles de cargo, levantamiento de procesos y fortalecimiento de la cultura organizacional.","Analicé ventas, costos, gastos y rentabilidad para identificar oportunidades de optimización.","Automaticé reportes con IA, diseñé dashboards en Power BI y HTML, y elaboré informes de gestión para la gerencia.","Coordiné equipos interdisciplinarios, articulé a entidades públicas y privadas, y mitigué riesgos técnicos, financieros y operativos."]},
  {w:"Octubre 2022 – abril 2023",t:"Auxiliar de Proyectos (práctica profesional)",o:"URRÁ S.A. E.S.P. · Montería, Córdoba",l:["Apoyé la estructuración, planificación y seguimiento de proyectos en una empresa del sector energético.","Analicé información de ejecución para el control de avance y resultados.","Elaboré informes técnicos, administrativos y de gestión para las áreas responsables."]}
 ];
 const SK=[
@@ -646,7 +931,7 @@ const DQ=[
  ["¿Qué sectores conoces?","Financiero, IT y fintech, además de experiencia en energía, comercio y organizaciones productivas."]
 ];
 const SR=[
- ["Quién es","Andrés Felipe Díaz Acosta, Gerente de Proyectos en Miles Express S.A.S. y consultor empresarial, con más de 4 años coordinando, ejecutando y cerrando proyectos."],
+ ["Quién es","Andrés Felipe Díaz Acosta, Gerente de Proyectos en Miles Xpress S.A.S. y consultor empresarial, con más de 4 años coordinando, ejecutando y cerrando proyectos."],
  ["Formación","Ingeniero Agrónomo (Universidad de Córdoba), Especialista en Gerencia de Proyectos y estudiante de Maestría en Administración (UPB)."],
  ["Qué lo diferencia","Costos hasta el nivel de APU y evaluación financiera, unidos al desarrollo de herramientas web y automatizaciones con IA."],
  ["Resultados","Parque solar de 19,9 MW, +10 % de margen neto, CPI > 1,0, 4 organizaciones reestructuradas, un bot de caja con IA que valida ~160 transferencias diarias, un cotizador web en producción y un bot de conciliación con IA en piloto."],
@@ -659,7 +944,7 @@ const CV={es:PAGES+"cv/Hoja-de-vida-Andres-Diaz-ES.pdf",en:PAGES+"cv/Resume-Andr
 const CLN={es:CL.map(c=>c.n),en:["Tech development","Finance & costs","Processes & management","Career"]};
 const IMPACT="What it optimizes and achieves";
 const N_EN={
- caja:{lb:"Cash bot + AI",ty:"Tech project",t:"AI bot for payment receipts and cash control",sub:"Miles Express S.A.S. · retailer with 7 cash registers · Montería",
+ caja:{lb:"Cash bot + AI",ty:"Tech project",t:"AI bot for payment receipts and cash control",sub:"Miles Xpress S.A.S. · retailer with 7 cash registers · Montería",
   d:"I designed and built an AI-powered WhatsApp bot for a technology retailer: each cash register sends a photo of the receipt, the AI reads it, checks that the destination account is authorized for the day, identifies which register paid and logs it in Google Sheets with date and time. Every night a Python engine reconciles register closings, the bank statement and receipts.",
   sec:[["Scope",["Make.com scenario with 4 routes and 20+ modules: WhatsApp → Claude → Google Sheets → automatic reply to the register.","Receipt reading with vision AI, even several receipts in one photo, with business rules in the prompt and JSON output.","Register identified by sender, by message text (even with typos) or by vendor, with a 1–7 menu as fallback.","Cash control toward the management cash box with a daily balance per register.","Nightly Python engine (pandas, openpyxl, Playwright) producing the reconciliation and management reports in PDF and image.","QA test protocol with 17 cases before going live."]],
        [IMPACT,["Logging and validation of ~160 daily transfers, with no manual reconciliation from exported chats.","Found 23 unsupported deposits totaling COP 10.58 M, unrecorded customer payments and unidentified bank income of up to COP 4 M.","Instant alerts for payments to unauthorized accounts.","Cost optimized to ~6 credits per receipt, on a USD 16/month plan."]]]},
@@ -673,7 +958,7 @@ const N_EN={
   sec:[["Scope",["Bot built on the official WhatsApp API, reading receipts with Claude (structured output).","Three checks against the statement: WhatsApp vs Bank, ERP vs Bank, and income with no photo or not recorded.","Reads statements in Excel, CSV and PDF; exports to Excel with one sheet per check."]],
        [IMPACT,["Replaces almost a full night of manually reviewing photos and typing into Excel.","Flags duplicated, rejected or possibly edited receipts; fake ones end up as “Missing”.","Near-zero running cost: serverless on Cloudflare. Implemented and piloting with a real client."]]],
   ln:[["Code on GitHub",GH+"/conciliacion-transferencias-bancarias"]]},
- dotacion:{lb:"PPE & uniforms app",ty:"Tech project",t:"PPE and uniform control app",sub:"Miles Express S.A.S. · consulting",
+ dotacion:{lb:"PPE & uniforms app",ty:"Tech project",t:"PPE and uniform control app",sub:"Miles Xpress S.A.S. · consulting",
   d:"I turned the uniform spreadsheet into a web app with PPE inventory, deliveries per worker, purchases with invoices as support, and delivery records.",
   sec:[[IMPACT,["Full traceability of every item delivered.","Purchase support and delivery records in one place, audit-ready.","Up-to-date inventory without manual formulas."]]],
   ln:[["Open the app","https://script.google.com/macros/s/AKfycbwELuNmSF5G6ILsl3h090gNmC-0yBC6OFugv00jOaQb8a6o1EilkpglDHLeXuREHPpDnQ/exec"]]},
@@ -706,12 +991,12 @@ const N_EN={
   d:"Coordinated the structural improvement projects of the four organizations, strengthening their financial planning, capital structure and operational infrastructure.",tg:["Financial planning","Capital structure"]},
  cpi:{lb:"CPI > 1.0",ty:"Achievement",t:"Earned Value Management",sub:"Project with full scope delivered",
   d:"Led the execution of a project with full scope compliance and a cost performance index (CPI) above 1.0.",tg:["EVM","PMBOK","Cost control"]},
- miles:{ty:"Experience",t:"Project Manager",sub:"Miles Express S.A.S. · Montería · May 2026 – present",
-  sec:[["Responsibilities",["Structured the costs of clients' products and services based on UPA and set their sales prices.","Performed financial evaluations of clients' investment projects.","Conducted financial audits and supported inventory, purchasing, supply and cargo manifests.","Led innovation initiatives, implementing technology to automate client operations.","Designed and built the AI receipts and cash control bot (~160 daily transfers).","Provided organizational consulting: job profiles, processes and culture."]]]},
+ miles:{ty:"Experience",t:"Project Manager",sub:"Miles Xpress S.A.S. · Montería · May 2026 – present",
+  sec:[["Responsibilities",["Managed projects end to end, from scope definition to go-live, user training and closing.","Planned scope, schedule and capital budget (CAPEX), and ensured the quality (QA) of deliverables.","Defined minimum viable products (MVPs), prioritizing the essential features to validate each solution before expanding its scope.","Organized the Scrum ceremonies (sprint planning, daily stand-ups, review and retrospective) using Azure DevOps.","Managed project risks: identified them, assessed their impact and defined mitigation actions.","Engaged each project's stakeholders, aligning expectations, priorities and commitments.","Designed and built an AI-powered WhatsApp bot that reads and validates payment receipts from 7 cash registers (~160 transfers per day) with Make.com, the WhatsApp Business API, the Claude API and Google Sheets.","Built a Python reconciliation engine that matches register closings, bank statements and receipts; led QA testing (17 cases) and cashier training.","Conducted financial audits and supported inventory, purchasing and supply management, including compliance with transportation regulations and cargo manifests."]]]},
  ssparco:{ty:"Experience",t:"Property Manager",sub:"SSPARCO LLC · Miami, Florida · remote · August – October 2026",
   sec:[["Responsibilities",["Managed resident requests, coordinating vendors and technicians.","Scheduled appointments between technicians, vendors and residents.","Supported accounting with technician payroll.","Followed up on technicians' and vendors' insurance."]]]},
  saecivi:{ty:"Experience",t:"Project Specialist",sub:"Fundación SAECIVI · Montería · August 2021 – November 2025",
-  sec:[["Responsibilities",["Led the full project life cycle combining PMI (PMBOK) with Scrum.","Prepared budgets down to the UPA level and controlled them with Earned Value Management (EVM).","Built financial models (cash flows, IRR, NPV) to assess feasibility.","Automated reports with AI and designed dashboards in Power BI and HTML.","Coordinated interdisciplinary teams and public and private entities."]]]},
+  sec:[["Responsibilities",["Led the full project life cycle, combining PMI (PMBOK) with Scrum.","Structured the costs of clients' products and services and project budgets down to the UPA level, set sales prices and controlled execution with Earned Value Management (EVM).","Assessed the financial feasibility of clients' investment projects through projections and models (cash flows, IRR, NPV).","Provided organizational consulting: job profiles, process mapping and strengthening of organizational culture.","Analyzed sales, costs, expenses and profitability to identify optimization opportunities.","Automated reports with AI, designed dashboards in Power BI and HTML, and prepared management reports for leadership.","Coordinated interdisciplinary teams, engaged public and private entities, and mitigated technical, financial and operational risks."]]]},
  urra:{ty:"Experience",t:"Project Assistant (internship)",sub:"URRÁ S.A. E.S.P. · Montería · October 2022 – April 2023",
   sec:[["Responsibilities",["Supported the structuring, planning and monitoring of energy sector projects.","Analyzed execution data to track progress.","Prepared technical, administrative and management reports."]]]},
  upb:{lb:"Education",ty:"Education",t:"Education and research",
@@ -728,9 +1013,9 @@ const D={es:{STATS,JOBS,SK,DQ,SR,R:["Gerente de Proyectos","Coordinador de Proye
    ["4","Organizations restructured","ASOAGROMIEL, Asopisagro, Activa G.10 and Chocotaltos: financial planning, capital structure and operational infrastructure."],
    ["~160","Daily transfers validated with AI","AI WhatsApp bot that reads and validates receipts from 7 cash registers; automated reconciliation found 23 unsupported deposits totaling COP 10.58 M."],
    [STATS[5][0],"Tech tools","AI receipts and cash bot, web quoting tool, WhatsApp reconciliation bot, Apps Script apps, receivables dashboard and dispatch automation with n8n."]],
-  JOBS:[{w:"May 2026 – present",t:"Project Manager",o:"Miles Express S.A.S. · Montería, Córdoba",l:["Structured the costs of clients' products and services based on <b>unit price analysis (UPA)</b> and set their sales prices.","Performed financial evaluations of clients' investment projects, determining their feasibility.","Conducted financial audits and supported inventory, purchasing and supply management, including compliance with transportation regulations and cargo manifests.","Led innovation and process improvement initiatives, implementing <b>technology to automate</b> the operations of client companies.","Designed and built an <b>AI-powered WhatsApp bot</b> that reads and validates payment receipts from 7 cash registers (~160 transfers per day), integrating Make.com, the WhatsApp Business API, the Claude API and Google Sheets.","Built a <b>Python reconciliation engine</b> that matches register closings, bank statements and receipts, and produces management reports in PDF and image.","Provided organizational consulting: job profile design, process mapping and strengthening of organizational culture."]},
+  JOBS:[{w:"May 2026 – present",t:"Project Manager",o:"Miles Xpress S.A.S. · Montería, Córdoba",l:["Managed projects <b>end to end</b>, from scope definition to go-live, user training and closing.","Planned scope, schedule and <b>capital budget (CAPEX)</b>, and ensured the quality (QA) of deliverables.","Defined <b>minimum viable products (MVPs)</b>, prioritizing the essential features to validate each solution before expanding its scope.","Organized the <b>Scrum ceremonies</b> (sprint planning, daily stand-ups, review and retrospective) using Azure DevOps.","Managed project risks: identified them, assessed their impact and defined mitigation actions.","Engaged each project's stakeholders, aligning expectations, priorities and commitments.","Designed and built an <b>AI-powered WhatsApp bot</b> that reads and validates payment receipts from 7 cash registers (~160 transfers per day) with Make.com, the WhatsApp Business API, the Claude API and Google Sheets.","Built a <b>Python reconciliation engine</b> that matches register closings, bank statements and receipts; led QA testing (17 cases) and cashier training.","Conducted financial audits and supported inventory, purchasing and supply management, including compliance with transportation regulations and cargo manifests."]},
    {w:"August – October 2026",t:"Property Manager",o:"SSPARCO LLC · Miami, Florida (USA) · remote",l:["Managed residents' requests, coordinating vendors and technicians to resolve each case.","Scheduled and coordinated appointments between technicians, vendors and residents.","Supported the accounting department with payroll for contracted technicians.","Followed up with technicians and vendors on their business insurance."]},
-   {w:"August 2021 – November 2025",t:"Project Specialist",o:"Fundación SAECIVI · Montería, Córdoba",l:["Led the full project life cycle combining PMI (PMBOK) with Scrum.","Prepared budgets down to the <b>UPA</b> level and controlled their execution with <b>Earned Value Management (EVM)</b>.","Built financial projections and models (cash flows, IRR, NPV) to assess project feasibility.","Analyzed sales, costs, expenses and profitability to identify optimization opportunities.","Automated reports with AI, designed dashboards in Power BI and HTML, and prepared management reports for leadership.","Coordinated interdisciplinary teams, engaged public and private entities, and mitigated technical, financial and operational risks."]},
+   {w:"August 2021 – November 2025",t:"Project Specialist",o:"Fundación SAECIVI · Montería, Córdoba",l:["Led the full project life cycle, combining PMI (PMBOK) with Scrum.","Structured the costs of clients' products and services and project budgets down to the <b>UPA</b> level, set sales prices and controlled execution with <b>Earned Value Management (EVM)</b>.","Assessed the financial feasibility of clients' investment projects through projections and models (<b>cash flows, IRR, NPV</b>).","Provided organizational consulting: job profiles, process mapping and strengthening of organizational culture.","Analyzed sales, costs, expenses and profitability to identify optimization opportunities.","Automated reports with AI, designed dashboards in Power BI and HTML, and prepared management reports for leadership.","Coordinated interdisciplinary teams, engaged public and private entities, and mitigated technical, financial and operational risks."]},
    {w:"October 2022 – April 2023",t:"Project Assistant (professional internship)",o:"URRÁ S.A. E.S.P. · Montería, Córdoba",l:["Supported the structuring, planning and monitoring of projects at an energy sector company.","Analyzed execution data to track progress and results.","Prepared technical, administrative and management reports for the responsible departments."]}],
   SK:[["Hybrid project management","PMI (PMBOK), agile methodologies, Scrum and Waterfall across the full project life cycle, from planning to closing."],
    ["Costs and budgets","Costs and budgets down to the UPA level, sales pricing and control with Earned Value Management (EVM). Proof: the UPA-based web quoting tool."],
@@ -748,7 +1033,7 @@ const D={es:{STATS,JOBS,SK,DQ,SR,R:["Gerente de Proyectos","Coordinador de Proye
    ["Can you work remotely?","Yes. I worked remotely for SSPARCO LLC in Miami and I am open to relocation."],
    ["Which methodology do you use?","Hybrid management: PMI (PMBOK) with agile methodologies, Scrum and Waterfall depending on the project, with Earned Value control."],
    ["Which industries do you know?","Financial, IT and fintech, plus experience in energy, retail and producer organizations."]],
-  SR:[["Who he is","Andrés Felipe Díaz Acosta, Project Manager at Miles Express S.A.S. and business consultant, with over 4 years coordinating, executing and closing projects."],
+  SR:[["Who he is","Andrés Felipe Díaz Acosta, Project Manager at Miles Xpress S.A.S. and business consultant, with over 4 years coordinating, executing and closing projects."],
    ["Education","Agronomic Engineer (Universidad de Córdoba), Specialist in Project Management and MBA candidate (UPB)."],
    ["What sets him apart","Costing down to the UPA level and financial evaluation, combined with building web tools and AI automations."],
    ["Results","19.9 MW solar park, +10% net margin, CPI > 1.0, 4 organizations restructured, an AI cash bot validating ~160 daily transfers, a web quoting tool in production and an AI reconciliation bot in pilot."],
@@ -757,7 +1042,7 @@ const D={es:{STATS,JOBS,SK,DQ,SR,R:["Gerente de Proyectos","Coordinador de Proye
 const U={
  es:{done:"Terminado",run:"En curso",open:"Abrir ficha →",tapCtx:"toca para ver el contexto",tapBack:"toca para volver",tapAns:"toca para ver la respuesta",
   priv:"Entregable interno del cliente, sin enlace público.",privT:"Herramienta interna del cliente, sin enlace público.",illus:"Ilustración del entregable",
-  psum:(n,d,r)=>`${n} proyectos de costos, evaluación financiera y conciliación: ${d} terminados y ${r} en curso. Toca una ficha para abrirla.`,
+  psum:(n,d,r)=>`${n} proyectos de costos, evaluación financiera y conciliación: ${d} ${d===1?"terminado":"terminados"} y ${r} en curso. Toca una ficha para abrirla.`,
   next:"Siguiente →",prev:"← Anterior",toConst:"Ver la constelación →",title:"Andrés Díaz · Portafolio"},
  en:{done:"Completed",run:"In progress",open:"Open details →",tapCtx:"tap for context",tapBack:"tap to go back",tapAns:"tap for the answer",
   priv:"Internal client deliverable, no public link.",privT:"Internal client tool, no public link.",illus:"Deliverable illustration",
@@ -765,26 +1050,37 @@ const U={
   next:"Next →",prev:"← Back",toConst:"See the constellation →",title:"Andrés Díaz · Portfolio"}};
 /* Textos fijos del HTML en inglés (el español se toma del propio HTML) */
 const EN={
+ s1:"I lead projects",s1b:"Scope, schedule, CAPEX and quality, end to end.",s2:"I structure investments",s2b:"A 19.9 MW solar park, among others.",
+ s3:"I make the numbers work",s3b:"Costs down to UPA, sales pricing and Earned Value.",s4:"I automate with AI",s4b:"A bot that validates ~160 transfers a day.",
+ coH:"My whole career on a single map",trK:"How the AI cash bot works",trH:"The journey of a payment receipt",
+ trL:"I designed it for a retailer with 7 cash registers. Scroll to see what happens to each of the ~160 daily transfers.",
+ phN:"Cash bot",phS:"online",phR:"Received. Register 3, $185,000. Authorized account ✓",rc0:"Transfer successful",rc1:"Date",rc2:"Reference",rc3:"Destination account",
+ rd1:"Amount",rd4:"Today's account",rd4b:"Authorized ✓",sh1:"Reg.",sh2:"Time",sh4:"Bank",shF:"Missing",moon:"Nightly closing",demo:"Demo data",
+ t1:"The register sends a photo on WhatsApp",t1b:"Nothing new to install. The bot recognizes which register is writing and replies right away.",
+ t2:"AI reads and validates",t2b:"It extracts amount, date and reference, and checks that the destination account is authorized for that day. If not, it raises an alert.",
+ t3:"It logs itself",t3b:"Every payment lands in Google Sheets with its register, date and time. Nobody types.",
+ t4:"At night, everything is reconciled",t4b:"A Python engine matches registers, bank statement and receipts. That is how 23 unsupported deposits totaling COP 10.58 M surfaced.",
+ "a:shapes":"What I do","a:jobs":"Work experience",
  n1:"Constellation",n2:"Career",n3:"Technology",n4:"Consulting",n5:"Skills",n6:"Education",n7:"FAQ",n8:"Contact",cvbtn:"Resume",
  heroKick:"Montería, Córdoba · open to relocation",
- heroLead:"Project manager and business consultant with over 4 years in projects. I combine PMBOK with Scrum, structure costs down to the unit price analysis (UPA) level, evaluate investments and build web tools that automate processes with AI.",
- cta1:"Explore the constellation",cta2:"Recruiter speedrun",cta3:"View resume (PDF)",
+ heroLead:"Over 4 years leading projects with PMBOK and Scrum. I structure costs down to the unit price analysis (UPA) level, evaluate investments and build web tools that automate processes with AI.",role2:"Project Manager",
+ cta1:"See projects",cta2:"Recruiter speedrun",cta3:"View resume (PDF)",
  hint:"Each star is a project, an achievement or a stage of my career. Tap it to open it.",
  lg1:"Completed or achievement",lg2:"In progress",lg3:"Tap a star to see its details",
- achK:"achievements",achH:"Numbers with a story behind them",
- expK:"career",expH:"Professional experience",
- tecK:"tech projects",tecH:"Tools I have built",tecL:"Web apps, bots and integrations built for real companies, with AI as a copilot. Choose a project to see its details.",
- conK:"consulting",conH:"Consulting and finance projects",fAll:"All",fDone:"Completed",fRun:"In progress",
- skK:"competencies",skH:"What I can do, with proof alongside",
- eduK:"education",eduH:"Education, research and knowledge",
+ achK:"Achievements",achH:"Numbers with a story behind them",
+ expK:"Career",expH:"Professional experience",
+ tecK:"Tech projects",tecH:"Tools I have built",tecL:"Web apps, bots and integrations built for real companies, with AI as a copilot. Drag to browse and tap the center card for details.",
+ conK:"Consulting",conH:"Consulting and finance projects",fAll:"All",fDone:"Completed",fRun:"In progress",
+ skK:"Competencies",skH:"What I can do, with proof alongside",
+ eduK:"Education",eduH:"Education, research and knowledge",
  eduB1:"<h3>Education</h3><ul><li><b>Master of Business Administration</b> (in progress) · Universidad Pontificia Bolivariana</li><li><b>Specialization in Project Management</b> · Universidad Pontificia Bolivariana</li><li><b>B.S. in Agronomic Engineering</b> · Universidad de Córdoba</li></ul>",
  eduB2:"<h3>Research</h3><ul><li><b>Indexed publication</b> (UPB) on the restoration of degraded lands in Tierralta, Córdoba.</li><li><b>Master's thesis</b> (in progress): changes in financial performance resulting from technology leasing in Córdoba's agricultural sector.</li></ul>",
  eduB3:"<h3>Knowledge and languages</h3><ul><li>Agile Project Management</li><li>Business Intelligence · AI-Powered Data Analytics</li><li>Power BI (intermediate) · Advanced Excel</li><li>Spanish native · English advanced · Portuguese intermediate</li></ul>",
  toolsH:"Technologies and tools",toolsP:"Knowledgeable in the use of these languages and tools, applied in the projects in this portfolio:",
  tg1:"Web development",tg2:"Data and reporting",tg3:"AI and automation",tg4:"Code and deployment",tg5:"Project management",
- faqK:"hr questions",faqH:"The questions you probably have",
- ctK:"contact",ctH:"A process eating up your team's nights?",ctL:"I can structure its costs, assess its feasibility and automate it, or join your team to lead projects.",
- ctMail:"email",cvK:"resume",cvH:"Download my resume",cvL:"Available in Spanish and English, in PDF format.",
+ faqK:"HR questions",faqH:"The questions you probably have",
+ ctK:"Contact",ctH:"Let’s talk",ctL:"A process eating up your team’s nights? I can structure its costs, assess its feasibility and automate it, or join your team to lead projects.",
+ ctMail:"email",cvK:"Resume",cvH:"Download my resume",cvL:"Available in Spanish and English, in PDF format.",
  cvES:"<small>PDF · 2 pages</small>Spanish resume",cvEN:"<small>PDF · 2 pages</small>English resume",
  ft1:"Andrés Felipe Díaz Acosta · Project Manager | Project Coordinator | Finance",ft2:"Made in Córdoba with AI as a copilot · 2026",
  cvmH:"Resume",cvmP:"Choose the language you want to read it in. It opens as a PDF in a new tab.",
@@ -816,7 +1112,7 @@ stage.insertAdjacentHTML("beforeend",
 const labelStars=()=>{
   stage.querySelectorAll(".cname").forEach(s=>{s.textContent=CLN[LANG][+s.dataset.c]});
   stage.querySelectorAll(".star").forEach(b=>{const x=node(ALL.find(n=>n.id===b.dataset.id));b.querySelector(".lb").textContent=x.lb;b.setAttribute("aria-label",x.t)})};
-let drawn=false;
+let drawn=false;const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const layout=()=>{
   const W=stage.clientWidth,H=stage.clientHeight;
   stage.querySelectorAll(".star").forEach(b=>{const [x,y]=pos(ALL.find(n=>n.id===b.dataset.id));b.style.left=x+"%";b.style.top=y+"%"});
@@ -824,7 +1120,7 @@ const layout=()=>{
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
   svg.innerHTML=EDGES.map(([a,b,k])=>{const p=pos(ALL.find(n=>n.id===a)),q=pos(ALL.find(n=>n.id===b));
     const x1=p[0]*W/100,y1=p[1]*H/100,x2=q[0]*W/100,y2=q[1]*H/100,len=Math.hypot(x2-x1,y2-y1);
-    return `<line class="ln${k?" core":""}${drawn?"":" draw"}" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="--len:${len.toFixed(0)}"/>`}).join("");
+    return `<line class="ln${k?" core":""}${drawn?"":" draw"}" data-a="${a}" data-b="${b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" style="--len:${len.toFixed(0)}"/>`+(k&&!calm?`<circle class="pulse" r="2.6"><animateMotion dur="${(2.4+len/220).toFixed(1)}s" repeatCount="indefinite" path="M${x1} ${y1}L${x2} ${y2}"/></circle>`:"")}).join("");
   drawn=true;};
 const ro=new ResizeObserver(layout);ro.observe(stage);
 
@@ -855,17 +1151,6 @@ $("dx").addEventListener("click",closeNode);veil.addEventListener("click",closeN
 $("dn").addEventListener("click",()=>openNode(ALL[(cur+1)%ALL.length].id));
 $("dp").addEventListener("click",()=>openNode(ALL[(cur-1+ALL.length)%ALL.length].id));
 
-/* ---------- Roles que se escriben ---------- */
-{let i=0,j=0,del=false;const el=$("role");
- const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
- const show=()=>{el.innerHTML="<b>"+T().R.map(esc).join(" · ")+"</b>"};
- if(still){show();document.addEventListener("langchange",show)}
- else{document.addEventListener("langchange",()=>{i=0;j=0;del=false});
-   const tick=()=>{const R=T().R,w=R[i%R.length];j+=del?-1:1;el.innerHTML="&gt; <b>"+esc(w.slice(0,j))+"</b>";
-   if(!del&&j>=w.length){del=true;setTimeout(tick,1600);return}
-   if(del&&j<=0){del=false;j=0;i=(i+1)%R.length}
-   setTimeout(tick,del?35:70)};tick();}}
-
 /* ---------- Cielo animado ---------- */
 {const c=$("sky"),x=c.getContext("2d");let S=[],W,H,mx=0,my=0,t=0,shoot=null;
  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -886,20 +1171,45 @@ $("dp").addEventListener("click",()=>openNode(ALL[(cur-1+ALL.length)%ALL.length]
 
 /* ---------- Secciones que dependen del idioma ---------- */
 const flipCard=(front,back,hint)=>`<button class="flip" type="button" aria-pressed="false"><span class="in"><span class="f">${front}<span class="h">${hint}</span></span><span class="b"><span>${back}</span><span class="h">${u().tapBack}</span></span></span></button>`;
-const renderStats=()=>{$("stats").innerHTML=T().STATS.map(([n,l,c])=>flipCard(`<span class="num">${n}</span><span>${l}</span>`,c,u().tapCtx)).join("")};
-const renderJobs=()=>{$("tl").innerHTML=T().JOBS.map(j=>`<article class="job"><div class="when">${j.w}</div><h3>${j.t}</h3><div class="org">${j.o}</div><ul>${j.l.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")};
+/* Una ilustración animada por cifra */
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join("");
+const ART=[
+ ()=>`<svg viewBox="0 0 500 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="sun"><circle cx="390" cy="62" r="58" fill="#ff8a66" opacity=".18"/><circle cx="390" cy="62" r="34" fill="#ff8a66"/></g><path d="M0 150Q120 112 260 140T500 126V190H0Z" fill="#0a2748"/>${seq(2,r=>seq(6-r,c=>{const x=(r?-10:6)+c*(r?108:84),y=r?142:112,w=r?92:70,h=r?40:26;return `<path d="M${x+12} ${y}h${w}l-12 ${h}h${-w}z" fill="#1766ab"/><path d="M${x+12+w/2} ${y}l-12 ${h}M${x+6} ${y+h/2}h${w}" stroke="#7cc8f5" stroke-width="1"/><path class="glint" style="--i:${c+r*2}" d="M${x+12} ${y}h${w}l-12 ${h}h${-w}z" fill="#dff3ff"/>`}))}</svg>`,
+ ()=>`<svg viewBox="0 0 240 190" aria-hidden="true">${[70,80,76,92,104].map((h,i)=>`<rect class="grow" style="--i:${i}" x="${30+i*38}" y="${172-h}" width="26" height="${h}" rx="5" fill="${i===4?"#38bdf8":"#28577f"}"/>`).join("")}<path class="dash" style="--i:4" pathLength="1" d="M30 88L80 74L120 78L158 60L206 34M190 34h16v16" fill="none" stroke="#ff8a66" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ ()=>`<svg viewBox="0 0 240 190" aria-hidden="true"><path d="M35 150A85 85 0 0 1 120 65" fill="none" stroke="#33404f" stroke-width="16"/><path d="M120 65A85 85 0 0 1 205 150" fill="none" stroke="#38bdf8" stroke-width="16"/><text x="120" y="46" text-anchor="middle" fill="#f3f4f6" font-size="17" font-weight="600">1,0</text><g class="needle"><path d="M116 150L120 78L124 150Z" fill="#ff8a66"/></g><circle cx="120" cy="150" r="10" fill="#f3f4f6"/></svg>`,
+ ()=>`<svg viewBox="0 0 240 190" aria-hidden="true">${[[52,52],[188,46],[60,150],[184,152]].map(([x,y],i)=>`<path class="dash" style="--i:${i}" pathLength="1" d="M120 100L${x} ${y}" stroke="#9ad8ff" stroke-width="2"/><g class="hop" style="--i:${i}"><circle cx="${x}" cy="${y}" r="21" fill="#28577f"/><path d="M${x-9} ${y+8}v-10l9 -8l9 8v10z" fill="#bee6ff"/></g>`).join("")}<circle cx="120" cy="100" r="15" fill="#ff8a66"/></svg>`,
+ ()=>`<svg viewBox="0 0 500 190" aria-hidden="true">${seq(160,i=>`<circle class="dt" style="--i:${i}" cx="${30+(i%20)*23.2}" cy="${30+Math.floor(i/20)*19}" r="6" fill="#38bdf8"/>`)}</svg>`,
+ ()=>`<svg viewBox="0 0 240 190" aria-hidden="true">${seq(+STATS[5][0],i=>{const x=30+(i%4)*48+(i>3?24:0),y=i>3?104:48;return `<g class="hop" style="--i:${i}"><rect x="${x}" y="${y}" width="38" height="38" rx="10" fill="${i%3===1?"#38bdf8":"#28577f"}"/><path d="M${x+15} ${y+12}l-6 7l6 7M${x+23} ${y+12}l6 7l-6 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></g>`})}</svg>`
+];
+const renderStats=()=>{$("stats").innerHTML=T().STATS.map(([n,l,c],i)=>`<article class="sx">${ART[i]()}<div class="tx"><span class="num" data-v="${esc(n)}">${esc(n)}</span><b>${l}</b><p>${c}</p></div></article>`).join("")};
+/* Inicio y duración de cada empleo en % del eje 2021-2026, en el mismo orden de JOBS */
+const pct=(y,m)=>((y-2021)*12+m-1)/72*100;
+const SPAN=[[[2026,5],[2027,1]],[[2026,8],[2026,11]],[[2021,8],[2025,12]],[[2022,10],[2023,5]]].map(([a,b])=>[+pct(...a).toFixed(2),+(pct(...b)-pct(...a)).toFixed(2)]);
+let ji=0;
+const showJob=i=>{ji=i;const j=T().JOBS[i];document.querySelectorAll(".gr").forEach(b=>{b.setAttribute("aria-selected",b.dataset.i==i);b.tabIndex=b.dataset.i==i?0:-1});
+  $("jobd").setAttribute("aria-labelledby","job"+i);
+  $("jobd").innerHTML=`<div><p class="when">${j.w}</p><h3>${j.t}</h3><p class="org">${j.o}</p></div><ul>${j.l.map((x,k)=>`<li style="--i:${k}">${x}</li>`).join("")}</ul>`};
+$("tl").addEventListener("click",e=>{const b=e.target.closest(".gr");if(b)showJob(+b.dataset.i)});
+$("tl").addEventListener("keydown",e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();showJob((ji+d+4)%4);$("job"+ji).focus()}});
+const renderJobs=()=>{$("tl").innerHTML=T().JOBS.map((j,i)=>{const [a,b]=SPAN[i];return `<button class="gr${a>55?" r":""}" id="job${i}" role="tab" type="button" aria-controls="jobd" data-i="${i}" aria-selected="${i===ji}" style="--a:${a};--b:${b};--i:${i}"><span><b>${j.o.split(" · ")[0]}</b> ${j.w}</span><i></i></button>`}).join("");showJob(ji)};
 
 const TP=N.filter(n=>n.tec);let ti=0;
-const renderTList=()=>{$("tlist").innerHTML=TP.map((y,i)=>{const x=node(y);return `<button class="ti" role="tab" type="button" data-i="${i}" aria-selected="${i===ti}"><span class="tn">${String(i+1).padStart(2,"0")}</span><span><b>${esc(x.t)}</b><small>${esc(x.tg.slice(0,3).join(" · "))}</small></span><span class="st ${x.p>=100?"done":""}">${x.p}%</span></button>`}).join("")};
-const showT=(i,quiet)=>{ti=i;const x=node(TP[i]);
-  document.querySelectorAll(".ti").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));
-  $("tdet").innerHTML=`<div class="tgrid"><div>${media(x)}</div><div class="tinfo"><p class="lbl">${esc(x.sub)}</p><h3>${esc(x.t)}</h3>
-    <div class="prog">${statusPill(x)}<div class="track"><div class="fill" style="width:${x.p}%"></div></div><span>${x.p}%</span></div>
-    <p>${esc(x.d)}</p>${secs(x)}${tags(x)}${linksOr(x,u().privT)}</div></div>`;
-  if(!quiet){$("tdet").classList.remove("swap");void $("tdet").offsetWidth;$("tdet").classList.add("swap")}};
-$("tlist").addEventListener("click",e=>{const b=e.target.closest(".ti");if(b)showT(+b.dataset.i)});
-$("tlist").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowRight"){e.preventDefault();showT((ti+1)%TP.length);document.querySelector(`.ti[data-i="${ti}"]`).focus()}
-  if(e.key==="ArrowUp"||e.key==="ArrowLeft"){e.preventDefault();showT((ti-1+TP.length)%TP.length);document.querySelector(`.ti[data-i="${ti}"]`).focus()}});
+/* Carrusel 3D: --o es la distancia con signo a la tarjeta central y --n su valor absoluto */
+const placeT=()=>{const L=TP.length;document.querySelectorAll(".cc").forEach((c,i)=>{let o=((i-ti)%L+L)%L;if(o>L/2)o-=L;const n=Math.abs(o);
+  c.style.setProperty("--o",o);c.style.setProperty("--n",n);c.style.zIndex=9-n;c.style.opacity=n>2?0:n>1?.45:1;c.style.visibility=n>2?"hidden":"visible";c.tabIndex=o?-1:0;c.setAttribute("aria-current",o===0)});
+  document.querySelectorAll(".pips button").forEach((b,i)=>b.setAttribute("aria-pressed",i===ti))};
+const goT=i=>{ti=(i+TP.length)%TP.length;placeT()};
+const renderTech=()=>{$("ring").innerHTML=TP.map((y,i)=>{const x=node(y);return `<button class="cc" type="button" data-i="${i}">${media(x,1)}<span><b>${esc(x.t)}</b>${statusPill(x)}<small>${esc(x.sub)}</small></span></button>`}).join("");
+  $("pips").innerHTML=TP.map((y,i)=>`<button type="button" data-i="${i}" aria-label="${esc(node(y).t)}"></button>`).join("");placeT()};
+{let x0=null,moved=false;const R=$("ring");
+ R.addEventListener("dragstart",e=>e.preventDefault());
+ R.addEventListener("pointerdown",e=>{x0=e.clientX;moved=false});
+ addEventListener("pointerup",e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>45){moved=true;goT(ti-Math.sign(d));setTimeout(()=>{moved=false},60)}});
+ addEventListener("pointercancel",()=>{x0=null});
+ R.addEventListener("click",e=>{const b=e.target.closest(".cc");if(!b||moved)return;const i=+b.dataset.i;if(i===ti){lastFocus=b;openNode(TP[i].id)}else goT(i)});
+ $("car").addEventListener("keydown",e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d&&!dr.classList.contains("open")){e.preventDefault();e.stopPropagation();goT(ti+d);if(e.target.closest(".cc"))document.querySelector('.cc[aria-current=true]').focus({preventScroll:true})}});
+ $("pips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)goT(+b.dataset.i)});
+ $("cp").addEventListener("click",()=>goT(ti-1));$("cn").addEventListener("click",()=>goT(ti+1));}
 
 const PR=N.filter(x=>isProj(x)&&!x.tec),done=PR.filter(x=>x.p>=100).length;
 let f="todos";
@@ -911,7 +1221,7 @@ $("grid").addEventListener("click",e=>{const b=e.target.closest(".card");if(b){l
 
 let ski=0;
 const renderSkills=()=>{$("skills").innerHTML=T().SK.map(([s],i)=>`<button class="sk" type="button" data-i="${i}" aria-pressed="${i===ski}">${s}</button>`).join("");showSk(ski)};
-const showSk=i=>{ski=+i;const k=T().SK[ski];$("proof").innerHTML=`<b>${k[0]}</b><p>${k[1]}</p>`;document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==ski))};
+const showSk=i=>{ski=+i;const k=T().SK[ski];$("proof").innerHTML=`<b>${k[0]}</b><p>${k[1]}</p>`;$("proof").classList.remove("swap");void $("proof").offsetWidth;$("proof").classList.add("swap");document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==ski))};
 $("skills").addEventListener("click",e=>{const b=e.target.closest(".sk");if(b)showSk(b.dataset.i)});
 const renderDoubts=()=>{$("doubts").innerHTML=T().DQ.map(([q,a])=>flipCard(`<h3>${q}</h3>`,a,u().tapAns)).join("")};
 document.addEventListener("click",e=>{const b=e.target.closest(".flip");if(b)b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true")});
@@ -946,7 +1256,7 @@ const applyLang=(l,save)=>{
   document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;const v=l==="en"?EN[k]:ES[k];if(v!==undefined)el.innerHTML=v});
   document.querySelectorAll("[data-i18n-aria]").forEach(el=>{const k="a:"+el.dataset.i18nAria;const v=l==="en"?EN[k]:ES[k];if(v)el.setAttribute("aria-label",v)});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  labelStars();renderStats();renderJobs();renderTList();showT(ti,true);renderGrid();renderSkills();renderDoubts();
+  labelStars();renderStats();renderJobs();renderTech();renderGrid();renderSkills();renderDoubts();
   if(cur>=0)openNode(ALL[cur].id,true);
   if(!md.hidden)drawS();
   document.dispatchEvent(new Event("langchange"));};
@@ -959,6 +1269,146 @@ document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
 const nl=$("nl"),mb=$("mbtn");
 mb.addEventListener("click",()=>{const o=nl.classList.toggle("open");mb.setAttribute("aria-expanded",o)});
 nl.addEventListener("click",e=>{if(e.target.tagName==="A"){nl.classList.remove("open");mb.setAttribute("aria-expanded","false")}});
+
+/* ================= v3 · Movimiento ================= */
+{
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+/* ---------- Nombre letra por letra ---------- */
+{let n=0;document.querySelectorAll(".hero h1 .l").forEach(l=>{l.innerHTML=[...l.textContent].map(c=>c===" "?" ":`<i style="--i:${n++}">${c}</i>`).join("")})}
+
+/* ---------- Barra de avance y sección activa ---------- */
+{const bar=$("bar"),upd=()=>{bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`};
+ addEventListener("scroll",upd,{passive:true});upd();
+ const links=[...document.querySelectorAll(".nl a")];
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("cur",a.hash==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+ document.querySelectorAll("main>section[id]").forEach(s=>so.observe(s));}
+
+/* ---------- Partículas de la portada: cuatro figuras del oficio de Andrés ---------- */
+{
+const cv=$("fx"),hero=$("inicio"),box=$("shapes"),btns=[...box.querySelectorAll("button")];
+const gl=cv.getContext("webgl",{alpha:true,antialias:false,premultipliedAlpha:false});
+const small=innerWidth<821,NP=small?5200:11000,R=Math.random;
+/* Cada figura devuelve [x,y,z,coral?] para la partícula i */
+const F=[
+ ()=>{ /* cronograma: barras escalonadas, rejilla e hitos */
+  const B=[[-1,-.35],[-.75,.05],[-.3,.3],[-.05,.62],[.25,.8],[.5,1.05]],q=R();
+  if(q<.12){const g=Math.floor(R()*7);return [-1.05+g*.36,R()*1.7-.85,-.16,0]}
+  const k=Math.floor(R()*6),y=.7-k*.28,[a,b]=B[k];
+  if(q<.24){const u=R()*2-1,v=(R()*2-1)*(1-Math.abs(u));return [b+.12+u*.075,y+v*.075,.05+R()*.05,1]}
+  return [a+(b-a)*R(),y+(R()-.5)*.15,(R()-.5)*.2,0]},
+ ()=>{ /* parque solar: filas de paneles inclinados y sol */
+  if(R()<.2){const a=R()*6.283,z=R()*2-1,r=.27*Math.sqrt(1-z*z);return [.62+Math.cos(a)*r,.68+Math.sin(a)*r,-.3+z*.27,1]}
+  const row=Math.floor(R()*4),col=Math.floor(R()*5),grid=R()<.5;
+  let u=R(),v=R();if(grid){if(R()<.5)u=Math.round(u*4)/4;else v=Math.round(v*3)/3}
+  return [-1.05+col*.43+u*.37,-.72+row*.27+v*.2,.75-row*.5-v*.26,0]},
+ ()=>{ /* finanzas: columnas que suben y línea de tendencia */
+  const H=[.35,.55,.48,.8,.95,1.25,1.55],q=R();
+  if(q<.17){const t=R()*6,i=Math.min(5,Math.floor(t)),h=H[i]+(H[i+1]-H[i])*(t-i),s=R()*6.283,r=.022;return [-.96+t*.32+Math.cos(s)*r,-.72+h+Math.sin(s)*r,.16,1]}
+  const k=Math.floor(R()*7),h=H[k]*.88;let x=(R()-.5)*.21,z=(R()-.5)*.21,y=R()*h;
+  const f=Math.floor(R()*3);if(f===0)x=Math.sign(x)*.105;else if(f===1)z=Math.sign(z)*.105;else y=R()<.6?h:y;
+  return [-.96+k*.32+x,-.8+y,z,0]},
+ ()=>{ /* bot: burbuja de chat con visto bueno */
+  const q=R();
+  if(q<.3){const t=R(),w=(R()-.5)*.1;const p=t<.33?[-.36+t/.33*.26,.12-t/.33*.28]:[-.1+(t-.33)/.67*.52,-.16+(t-.33)/.67*.62];return [p[0]+w*.7,p[1]+w*.7,.12+R()*.1,1]}
+  if(q<.38){const t=R();return [-.62+t*.34*R(),-.6-t*.32,(R()-.5)*.2,0]}
+  const W=.92,H=.66,c=.24;let x,y;const e=R()*(2*W+2*H);
+  if(e<2*W){x=(e<W?e*2-W:(e-W)*2-W);y=e<W?H:-H}else{const d=e-2*W;y=(d<H?d*2-H:(d-H)*2-H);x=d<H?W:-W}
+  const cx=Math.sign(x)*(W-c),cy=Math.sign(y)*(H-c);
+  if(Math.abs(x)>W-c&&Math.abs(y)>H-c){const a=Math.atan2(y-cy,x-cx);x=cx+Math.cos(a)*c;y=cy+Math.sin(a)*c}
+  return [x,y+.08,(R()-.5)*.26,0]}
+];
+let cur=0,timer=0;
+const mark=()=>btns.forEach((b,i)=>b.setAttribute("aria-pressed",i===cur));
+if(!gl){cv.remove();mark();box.classList.add("hold")}
+else{
+ const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const P=gl.createProgram();
+ gl.attachShader(P,sh(gl.VERTEX_SHADER,`attribute vec4 a,b;attribute float s;uniform float t,p,k,ps;uniform vec2 rot,off,asp,m;varying vec4 c;
+  void main(){float q=clamp(p*1.7-s*.7,0.,1.);q=q*q*(3.-2.*q);float mid=sin(q*3.1416);
+  vec3 v=mix(a.xyz,b.xyz,q);
+  v+=mid*.55*vec3(sin(s*91.+v.y*3.),cos(s*57.+v.x*3.),sin(s*23.));
+  v+=.009*vec3(sin(t*1.3+s*40.),cos(t*1.1+s*70.),sin(t+s*20.));
+  float cy=cos(rot.y),sy=sin(rot.y),cx=cos(rot.x),sx=sin(rot.x);
+  v.xz=mat2(cy,-sy,sy,cy)*v.xz;v.yz=mat2(cx,-sx,sx,cx)*v.yz;
+  float d=2.9/(2.9-v.z);vec2 o=v.xy*d*k*asp+off;
+  vec2 e=(o-m)/asp;float l=length(e);o+=normalize(e+.0001)*asp*.13*smoothstep(.3,0.,l);
+  gl_Position=vec4(o,0.,1.);float w=mix(a.w,b.w,q);
+  gl_PointSize=ps*d*(.7+s*.9)*(1.+w*.35);
+  c=vec4(mix(mix(vec3(.22,.62,.97),vec3(.8,.93,1.),s*s),vec3(1.,.54,.38),w),.5+.4*sin(t*2.+s*60.)*.5+.25*d-.2);}`));
+ gl.attachShader(P,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying vec4 c;void main(){float r=length(gl_PointCoord-.5);if(r>.5)discard;gl_FragColor=vec4(c.rgb,c.a*smoothstep(.5,.12,r));}`));
+ gl.linkProgram(P);gl.useProgram(P);
+ const U1={};["t","p","k","ps","rot","off","asp","m"].forEach(n=>U1[n]=gl.getUniformLocation(P,n));
+ const make=f=>{const o=new Float32Array(NP*4);for(let i=0;i<NP;i++)o.set(f(),i*4);return o};
+ const seed=Float32Array.from({length:NP},R);
+ let A=make(()=>{const r=.4+R()*2.4,g=R()*6.283+r*1.6;return [Math.cos(g)*r,(R()-.5)*.5,Math.sin(g)*r*.8,0]}),B=make(F[0]);
+ const buf=(n,z)=>{const b=gl.createBuffer(),l=gl.getAttribLocation(P,n);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,z,gl.FLOAT,false,0,0);return b};
+ const put=(b,d)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW)};
+ const ba=buf("a",4),bb=buf("b",4),bs=buf("s",1);put(ba,A);put(bb,B);put(bs,seed);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+ let w=1,h=1,dpr=1,p=0,mx=9,my=9,tx=0,ty=0,rx=0,ry=0,last=0,live=true,raf=0;
+ const size=()=>{dpr=Math.min(devicePixelRatio||1,1.75);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;gl.viewport(0,0,cv.width,cv.height);if(still)draw(performance.now())};
+ const draw=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;p=still?1:Math.min(1,p+dt/1.9);
+  rx+=(ty*.22+.12-rx)*.05;ry+=(tx*.5+Math.sin(now/3400)*.24-.18-ry)*.05;
+  const wide=w>820,base=wide?Math.min(w*.25,h*.25):Math.min(w*.33,h*.42);
+  gl.uniform1f(U1.t,still?0:now/1000);gl.uniform1f(U1.p,p);gl.uniform1f(U1.k,1);gl.uniform1f(U1.ps,(wide?2.5:2)*dpr);
+  gl.uniform2f(U1.rot,rx,ry);gl.uniform2f(U1.asp,base/(w/2),base/(h/2));gl.uniform2f(U1.off,0,wide?.45:-.04);gl.uniform2f(U1.m,mx,my);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,NP)};
+ const loop=now=>{draw(now);raf=live&&!document.hidden?requestAnimationFrame(loop):0};
+ const wake=()=>{if(!still&&live&&!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
+ const go=(i,hold)=>{
+  /* arranca desde donde va cada partícula, para que cambiar a mitad de camino no dé saltos */
+  for(let j=0;j<NP;j++){let q=Math.max(0,Math.min(1,p*1.7-seed[j]*.7));q=q*q*(3-2*q);for(let c=0;c<4;c++)A[j*4+c]+=(B[j*4+c]-A[j*4+c])*q}
+  cur=i;B=make(F[i]);put(ba,A);put(bb,B);p=0;mark();if(still)draw(performance.now());
+  clearTimeout(timer);if(hold)box.classList.add("hold");else if(!still)next()};
+ const next=()=>{timer=setTimeout(()=>{live&&!document.hidden?go((cur+1)%4):next()},7000)};
+ btns.forEach((b,i)=>b.addEventListener("click",()=>go(i,true)));
+ new ResizeObserver(size).observe(cv);
+ new IntersectionObserver(e=>{live=e[e.length-1].isIntersecting;wake()}).observe(hero);
+ document.addEventListener("visibilitychange",wake);
+ if(fine)hero.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/w*2-1;my=1-(e.clientY-r.top)/h*2;tx=mx;ty=-my});
+ hero.addEventListener("pointerleave",()=>{mx=my=9;tx=ty=0});
+ mark();if(still)box.classList.add("hold");else next();
+}}
+
+/* ---------- Cinta de herramientas ---------- */
+{const L=["Azure DevOps","Scrum","PMBOK","Power BI","Python","Claude API","Make.com","n8n","WhatsApp Business API","Jira","MS Project","Excel","Google Sheets","JavaScript","Siigo","Alegra","GitHub"].map(t=>`<span>${t}</span>`).join("");
+ $("tape").innerHTML=still?L:L+L;}
+
+/* ---------- Cifras: contador al entrar en pantalla ---------- */
+{const seen=new WeakSet();
+ const run=el=>{const full=el.dataset.v,m=full.match(/\d+([.,]\d+)?/);if(!m||still){el.textContent=full;return}
+  const sep=(m[0].match(/[.,]/)||[""])[0],dec=sep?m[0].split(sep)[1].length:0,to=parseFloat(m[0].replace(",",".")),t0=performance.now();
+  const f=n=>{const k=Math.min(1,(n-t0)/1700),v=(to*(1-Math.pow(1-k,4))).toFixed(dec);el.textContent=full.replace(m[0],sep?v.replace(".",sep):v);if(k<1&&el.isConnected)requestAnimationFrame(f);else el.textContent=full};requestAnimationFrame(f)};
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;so.unobserve(e.target);e.target.classList.add("in");run(e.target.querySelector(".num"))}),{threshold:.3});
+ const watch=()=>document.querySelectorAll(".sx").forEach(s=>{if(!seen.has(s)){seen.add(s);so.observe(s)}});
+ watch();document.addEventListener("langchange",watch);}
+
+/* ---------- Constelación: inclinación con el cursor ---------- */
+if(fine&&!still){const s=$("constelacion");
+ s.addEventListener("pointermove",e=>{const r=s.getBoundingClientRect();stage.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*9+"deg");stage.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*7+"deg")});
+ s.addEventListener("pointerleave",()=>{stage.style.setProperty("--rx","0deg");stage.style.setProperty("--ry","0deg")});
+}
+
+/* ---------- Recorrido del comprobante ---------- */
+{const sc=$("scene"),li=[...document.querySelectorAll(".steps li")];
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;sc.classList.add("go");const i=li.indexOf(e.target);sc.dataset.s=i;li.forEach((l,j)=>l.classList.toggle("on",j===i))}),{rootMargin:innerWidth<821?"-70% 0px -24% 0px":"-48% 0px -48% 0px"});
+ li.forEach(l=>so.observe(l));}
+
+/* ---------- Íconos flotantes de la portada ---------- */
+if(fine&&!still)$("inicio").addEventListener("pointermove",e=>{const o=$("orbit").style;o.setProperty("--mx",(e.clientX/innerWidth-.5)*-2);o.setProperty("--my",(e.clientY/innerHeight-.5)*-2)});
+
+/* ---------- Camino de formación: se dibuja al bajar ---------- */
+{const sec=$("formacion"),sv=$("road");let fg,gl2,dot,len=0;
+ const upd=()=>{if(!len)return;const r=sec.getBoundingClientRect(),k=still?1:Math.max(0,Math.min(1,(innerHeight*.72-r.top)/r.height));
+  [fg,gl2].forEach(p=>p.style.strokeDashoffset=len*(1-k));const q=fg.getPointAtLength(len*k);dot.setAttribute("cx",q.x);dot.setAttribute("cy",q.y)};
+ const build=()=>{const w=sec.clientWidth,h=sec.clientHeight,c=w/2,a=Math.min(w*.13,170),n=5,box=sec.querySelector(".edu"),y0=box.offsetTop+sec.querySelector(".wrap").offsetTop-10,s=(h-y0-sec.querySelector(".box.wide").offsetHeight-parseFloat(getComputedStyle(sec).paddingBottom)-20)/n;let d=`M${c+a*2} ${y0}`;
+  for(let i=0;i<n;i++){const x=i===n-1?c:c+(i%2?1:-1)*a*.75,px=i?c+((i-1)%2?1:-1)*a*.75:c+a*2;d+=`C${px} ${y0+s*(i+.55)} ${x} ${y0+s*(i+.45)} ${x} ${y0+s*(i+1)}`}
+  sv.innerHTML=`<path class="bg" d="${d}"/><path class="glow" d="${d}"/><path class="fg" d="${d}"/><circle r="9"/>`;
+  [,gl2,fg]=sv.querySelectorAll("path");dot=sv.querySelector("circle");len=fg.getTotalLength();[fg,gl2].forEach(p=>p.style.strokeDasharray=len);upd()};
+ new ResizeObserver(build).observe(sec);addEventListener("scroll",upd,{passive:true});}
+}
 }
 </script>
 <script>
