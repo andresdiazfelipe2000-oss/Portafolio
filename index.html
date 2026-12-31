@@ -557,6 +557,7 @@ h2{font-size:clamp(27px,3.7vw,48px);line-height:1.12;max-width:20ch}
  .role2{margin-left:12%;font-size:clamp(36px,10.5vw,64px)}
  .shapes{grid-template-columns:1fr 1fr;gap:18px 14px;margin-top:34px}
  .orbit span:nth-child(n+3){display:none}.orbit svg{width:50px;height:50px;padding:12px}.orbit span:nth-child(1){left:5%;top:15%}.orbit span:nth-child(2){left:82%;top:13%}
+ .ring{height:calc(80vw*.5875 + 190px)}
  .tripg>div{display:contents}
  .edu{grid-template-columns:1fr;gap:44px}.edu .box:nth-child(n){grid-area:auto}.edu .wide{margin-top:0}
  #road{display:none}
@@ -1353,7 +1354,7 @@ else{
   rx+=(ty*.22+.12-rx)*.05;ry+=(tx*.5+Math.sin(now/3400)*.24-.18-ry)*.05;
   const wide=w>820,base=wide?Math.min(w*.25,h*.25):Math.min(w*.33,h*.42);
   gl.uniform1f(U1.t,still?0:now/1000);gl.uniform1f(U1.p,p);gl.uniform1f(U1.k,1);gl.uniform1f(U1.ps,(wide?2.5:2)*dpr);
-  gl.uniform2f(U1.rot,rx,ry);gl.uniform2f(U1.asp,base/(w/2),base/(h/2));gl.uniform2f(U1.off,0,wide?.45:-.04);gl.uniform2f(U1.m,mx,my);
+  gl.uniform2f(U1.rot,rx,ry);gl.uniform2f(U1.asp,base/(w/2),base/(h/2));gl.uniform2f(U1.off,0,wide?.38:-.04);gl.uniform2f(U1.m,mx,my);
   gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,NP)};
  const loop=now=>{draw(now);raf=live&&!document.hidden?requestAnimationFrame(loop):0};
  const wake=()=>{if(!still&&live&&!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(loop)}};
